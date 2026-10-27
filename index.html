@@ -1,1859 +1,1825 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>まいにち れんしゅう ノート 🎹 成長記録＆スタンプ</title>
-    
-    <!-- Web App & PWA Settings -->
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="エレクトーンにっき">
-    <meta name="theme-color" content="#F7F5FC">
+<!-- Web App & PWA Settings -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="エレクトーンにっき">
+<meta name="theme-color" content="#F7F5FC">
 
-    <!-- Firebase SDKs -->
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 
-    <script>
-        (function generateDynamicAppIcon() {
-            try {
-                const canvas = document.createElement('canvas');
-                canvas.width = 192;
-                canvas.height = 192;
-                const ctx = canvas.getContext('2d');
+<script>
+    (function generateDynamicAppIcon() {
+        try {
+            const canvas = document.createElement('canvas');
+            canvas.width = 192;
+            canvas.height = 192;
+            const ctx = canvas.getContext('2d');
 
-                const gradient = ctx.createLinearGradient(0, 0, 192, 192);
-                gradient.addColorStop(0, '#9B5DE5');
-                gradient.addColorStop(1, '#FF85A1');
-                ctx.fillStyle = gradient;
-                ctx.beginPath();
-                ctx.arc(96, 96, 96, 0, Math.PI * 2);
-                ctx.fill();
+            const gradient = ctx.createLinearGradient(0, 0, 192, 192);
+            gradient.addColorStop(0, '#9B5DE5');
+            gradient.addColorStop(1, '#FF85A1');
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.arc(96, 96, 96, 0, Math.PI * 2);
+            ctx.fill();
 
-                ctx.fillStyle = '#FFF9F2';
-                ctx.beginPath();
-                ctx.arc(96, 96, 76, 0, Math.PI * 2);
-                ctx.fill();
+            ctx.fillStyle = '#FFF9F2';
+            ctx.beginPath();
+            ctx.arc(96, 96, 76, 0, Math.PI * 2);
+            ctx.fill();
 
-                ctx.font = '92px sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji"';
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText('🎹', 96, 102);
+            ctx.font = '92px sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji"';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('🎹', 96, 102);
 
-                const iconPngDataUrl = canvas.toDataURL('image/png');
+            const iconPngDataUrl = canvas.toDataURL('image/png');
 
-                let favicon = document.createElement('link');
-                favicon.rel = 'icon';
-                favicon.type = 'image/png';
-                favicon.sizes = '192x192';
-                favicon.href = iconPngDataUrl;
-                document.head.appendChild(favicon);
+            let favicon = document.createElement('link');
+            favicon.rel = 'icon';
+            favicon.type = 'image/png';
+            favicon.sizes = '192x192';
+            favicon.href = iconPngDataUrl;
+            document.head.appendChild(favicon);
 
-                let appleIcon = document.createElement('link');
-                appleIcon.rel = 'apple-touch-icon';
-                appleIcon.href = iconPngDataUrl;
-                document.head.appendChild(appleIcon);
+            let appleIcon = document.createElement('link');
+            appleIcon.rel = 'apple-touch-icon';
+            appleIcon.href = iconPngDataUrl;
+            document.head.appendChild(appleIcon);
 
-                const manifest = {
-                    name: "エレクトーンにっき",
-                    short_name: "エレクトーンにっき",
-                    start_url: ".",
-                    display: "standalone",
-                    background_color: "#F7F5FC",
-                    theme_color: "#F7F5FC",
-                    icons: [
-                        {
-                            src: iconPngDataUrl,
-                            sizes: "192x192",
-                            type: "image/png",
-                            purpose: "any maskable"
-                        },
-                        {
-                            src: iconPngDataUrl,
-                            sizes: "512x512",
-                            type: "image/png",
-                            purpose: "any maskable"
-                        }
-                    ]
-                };
-
-                const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-                let manifestLink = document.createElement('link');
-                manifestLink.rel = 'manifest';
-                manifestLink.href = URL.createObjectURL(manifestBlob);
-                document.head.appendChild(manifestLink);
-            } catch (e) {
-                console.error("Icon generation failed:", e);
-            }
-        })();
-    </script>
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Canvas Confetti for Celebration Effects -->
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@400;500;700&family=M+PLUS+Rounded+1c:wght@400;700;800;900&display=swap" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        pastel: {
-                            pink: '#FFD1DC',
-                            pinkDark: '#FF85A1',
-                            yellow: '#FFF5BA',
-                            yellowDark: '#FFD000',
-                            blue: '#D4F0F0',
-                            blueDark: '#4EA8DE',
-                            green: '#C1E7E3',
-                            purple: '#E8DFF5',
-                            purpleDark: '#9B5DE5',
-                            cream: '#FFF9F2',
-                            orange: '#FFD8A8'
-                        }
+            const manifest = {
+                name: "エレクトーンにっき",
+                short_name: "エレクトーンにっき",
+                start_url: ".",
+                display: "standalone",
+                background_color: "#F7F5FC",
+                theme_color: "#F7F5FC",
+                icons: [
+                    {
+                        src: iconPngDataUrl,
+                        sizes: "192x192",
+                        type: "image/png",
+                        purpose: "any maskable"
                     },
-                    fontFamily: {
-                        rounded: ['"M PLUS Rounded 1c"', 'sans-serif'],
-                        kiwi: ['"Kiwi Maru"', 'serif']
+                    {
+                        src: iconPngDataUrl,
+                        sizes: "512x512",
+                        type: "image/png",
+                        purpose: "any maskable"
                     }
+                ]
+            };
+
+            const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+            let manifestLink = document.createElement('link');
+            manifestLink.rel = 'manifest';
+            manifestLink.href = URL.createObjectURL(manifestBlob);
+            document.head.appendChild(manifestLink);
+        } catch (e) {
+            console.error("Icon generation failed:", e);
+        }
+    })();
+</script>
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Canvas Confetti for Celebration Effects -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@400;500;700&family=M+PLUS+Rounded+1c:wght@400;700;800;900&display=swap" rel="stylesheet">
+
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    pastel: {
+                        pink: '#FFD1DC',
+                        pinkDark: '#FF85A1',
+                        yellow: '#FFF5BA',
+                        yellowDark: '#FFD000',
+                        blue: '#D4F0F0',
+                        blueDark: '#4EA8DE',
+                        green: '#C1E7E3',
+                        purple: '#E8DFF5',
+                        purpleDark: '#9B5DE5',
+                        cream: '#FFF9F2',
+                        orange: '#FFD8A8'
+                    }
+                },
+                fontFamily: {
+                    rounded: ['"M PLUS Rounded 1c"', 'sans-serif'],
+                    kiwi: ['"Kiwi Maru"', 'serif']
                 }
             }
         }
-    </script>
+    }
+</script>
 
-    <style>
-        body {
-            font-family: 'M PLUS Rounded 1c', sans-serif;
-            background-color: #F7F5FC;
-            background-image: 
-                radial-gradient(#E8DFF5 1.5px, transparent 1.5px), 
-                radial-gradient(#E8DFF5 1.5px, #F7F5FC 1.5px);
-            background-size: 30px 30px;
-            background-position: 0 0, 15px 15px;
-            -webkit-tap-highlight-color: transparent;
-        }
+<style>
+    body {
+        font-family: 'M PLUS Rounded 1c', sans-serif;
+        background-color: #F7F5FC;
+        background-image: 
+            radial-gradient(#E8DFF5 1.5px, transparent 1.5px), 
+            radial-gradient(#E8DFF5 1.5px, #F7F5FC 1.5px);
+        background-size: 30px 30px;
+        background-position: 0 0, 15px 15px;
+        -webkit-tap-highlight-color: transparent;
+    }
 
-        .card-soft {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border: 3px solid #FFF;
-            box-shadow: 0 10px 25px -5px rgba(155, 93, 229, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
-        }
+    .card-soft {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border: 3px solid #FFF;
+        box-shadow: 0 10px 25px -5px rgba(155, 93, 229, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+    }
 
-        .btn-bounce {
-            transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease;
-        }
-        .btn-bounce:active {
-            transform: scale(0.92);
-        }
+    .btn-bounce {
+        transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease;
+    }
+    .btn-bounce:active {
+        transform: scale(0.92);
+    }
 
-        @keyframes pop-star {
-            0% { transform: scale(0.4) rotate(-20deg); opacity: 0.5; }
-            50% { transform: scale(1.35) rotate(15deg); }
-            100% { transform: scale(1) rotate(0deg); opacity: 1; }
-        }
+    @keyframes pop-star {
+        0% { transform: scale(0.4) rotate(-20deg); opacity: 0.5; }
+        50% { transform: scale(1.35) rotate(15deg); }
+        100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
 
-        .star-pop {
-            animation: pop-star 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
+    .star-pop {
+        animation: pop-star 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
 
-        @keyframes glow-pulse {
-            0%, 100% { box-shadow: 0 0 0 0px rgba(255, 133, 161, 0.6); }
-            50% { box-shadow: 0 0 0 6px rgba(255, 133, 161, 0); }
-        }
+    @keyframes glow-pulse {
+        0%, 100% { box-shadow: 0 0 0 0px rgba(255, 133, 161, 0.6); }
+        50% { box-shadow: 0 0 0 6px rgba(255, 133, 161, 0); }
+    }
 
-        .today-glow {
-            animation: glow-pulse 2s infinite;
-        }
+    .today-glow {
+        animation: glow-pulse 2s infinite;
+    }
 
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #F1F1F1;
-            border-radius: 10px;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #C1E7E3;
-            border-radius: 10px;
-        }
-    </style>
-</head>
-<body class="text-gray-700 min-h-screen pb-20">
+    ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+        background: #F1F1F1;
+        border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+        background: #C1E7E3;
+        border-radius: 10px;
+    }
+</style>
 
-    <!-- TOP HEADER -->
-    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-purple-100 shadow-xs px-3.5 py-2">
-        <div class="max-w-4xl mx-auto flex items-center justify-between gap-2">
-            <!-- Title & Name -->
-            <button onclick="openSettingsModal()" class="flex items-center gap-1.5 min-w-0 hover:opacity-80 transition-opacity text-left group">
-                <span class="text-xl md:text-2xl leading-none">🎹</span>
-                <div class="truncate">
-                    <h1 class="text-sm md:text-base font-black text-purple-950 truncate leading-tight flex items-center gap-1">
-                        <span id="childNameDisplay" class="text-purple-700">まりん</span>のエレクトーンにっき
-                        <span class="text-xs text-purple-400 group-hover:text-purple-600 font-normal">⚙️</span>
-                    </h1>
-                </div>
-            </button>
 
-            <!-- Compact Stats Badge Bar & Sync Status & Settings Button -->
-            <div class="flex items-center gap-1.5 shrink-0">
-                <!-- Cloud Sync Status Badge -->
-                <div id="cloudStatusBadge" onclick="openSettingsModal()" class="bg-gray-100 border border-gray-300 text-gray-600 px-2 py-1 rounded-xl flex items-center gap-1 text-xs cursor-pointer" title="クラウド同期状態">
-                    <span id="cloudStatusDot" class="w-2 h-2 rounded-full bg-gray-400"></span>
-                    <span id="cloudStatusText" class="text-[10px] font-bold">未接続</span>
-                </div>
-
-                <!-- Consecutive Streak Badge -->
-                <div class="bg-gradient-to-r from-orange-50 to-amber-50 border border-orange-200/80 px-2 py-1 rounded-xl flex items-center gap-1 shadow-2xs">
-                    <span class="text-xs">🔥</span>
-                    <span id="streakCountDisplay" class="text-xs font-black text-orange-600">0にち</span>
-                </div>
-
-                <!-- Total Perfect Badge -->
-                <div class="bg-amber-50 border border-amber-200/80 px-2 py-1 rounded-xl flex items-center gap-1 shadow-2xs">
-                    <span class="text-xs">👑</span>
-                    <span id="perfectCountHeaderDisplay" class="text-xs font-black text-amber-700">0かい</span>
-                </div>
-
-                <!-- Total Stars Badge -->
-                <div class="bg-amber-50 border border-amber-200/80 px-2 py-1 rounded-xl flex items-center gap-1 shadow-2xs">
-                    <span class="text-xs">⭐</span>
-                    <span id="totalStarsCount" class="text-xs font-black text-amber-600">0</span>
-                </div>
-
-                <!-- Settings Button -->
-                <button onclick="openSettingsModal()" class="btn-bounce bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-700 p-1.5 rounded-xl shadow-2xs flex items-center justify-center text-xs ml-0.5" title="設定・バックアップ・クラウド">
-                    ⚙️
-                </button>
+<!-- TOP HEADER -->
+<header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-purple-100 shadow-xs px-3.5 py-2">
+    <div class="max-w-4xl mx-auto flex items-center justify-between gap-2">
+        <!-- Title & Name -->
+        <button onclick="openSettingsModal()" class="flex items-center gap-1.5 min-w-0 hover:opacity-80 transition-opacity text-left group">
+            <span class="text-xl md:text-2xl leading-none">🎹</span>
+            <div class="truncate">
+                <h1 class="text-sm md:text-base font-black text-purple-950 truncate leading-tight flex items-center gap-1">
+                    <span id="childNameDisplay" class="text-purple-700">まりん</span>のエレクトーンにっき
+                    <span class="text-xs text-purple-400 group-hover:text-purple-600 font-normal">⚙️</span>
+                </h1>
             </div>
-        </div>
-    </header>
+        </button>
 
-    <!-- MAIN CONTAINER -->
-    <main class="max-w-4xl mx-auto px-4 pt-4 space-y-5">
+        <!-- Compact Stats Badge Bar & Sync Status & Settings Button -->
+        <div class="flex items-center gap-1.5 shrink-0">
+            <!-- Cloud Sync Status Badge -->
+            <div id="cloudStatusBadge" onclick="openSettingsModal()" class="bg-gray-100 border border-gray-300 text-gray-600 px-2 py-1 rounded-xl flex items-center gap-1 text-xs cursor-pointer" title="クラウド同期状態">
+                <span id="cloudStatusDot" class="w-2 h-2 rounded-full bg-gray-400"></span>
+                <span id="cloudStatusText" class="text-[10px] font-bold">未接続</span>
+            </div>
 
-        <!-- NAVIGATION TABS -->
-        <div class="flex bg-purple-100/80 p-1.5 rounded-2xl border border-purple-200 gap-1">
-            <button id="tabBtn1" onclick="switchTab('check')" class="flex-1 py-2.5 rounded-xl font-black text-xs md:text-sm transition-all duration-200 flex items-center justify-center gap-1 bg-white text-purple-900 shadow-xs">
-                <span>✅</span> きょうのチェック
-            </button>
-            <button id="tabBtn2" onclick="switchTab('calendar')" class="flex-1 py-2.5 rounded-xl font-black text-xs md:text-sm transition-all duration-200 flex items-center justify-center gap-1 text-purple-600 hover:text-purple-900">
-                <span>📅</span> こんげつのスタンプ
-            </button>
-            <button id="tabBtn3" onclick="switchTab('history')" class="flex-1 py-2.5 rounded-xl font-black text-xs md:text-sm transition-all duration-200 flex items-center justify-center gap-1 text-purple-600 hover:text-purple-900">
-                <span>🏆</span> せいちょうのきろく
+            <!-- Consecutive Streak Badge -->
+            <div class="bg-gradient-to-r from-orange-50 to-amber-50 border border-orange-200/80 px-2 py-1 rounded-xl flex items-center gap-1 shadow-2xs">
+                <span class="text-xs">🔥</span>
+                <span id="streakCountDisplay" class="text-xs font-black text-orange-600">0にち</span>
+            </div>
+
+            <!-- Total Perfect Badge -->
+            <div class="bg-amber-50 border border-amber-200/80 px-2 py-1 rounded-xl flex items-center gap-1 shadow-2xs">
+                <span class="text-xs">👑</span>
+                <span id="perfectCountHeaderDisplay" class="text-xs font-black text-amber-700">0かい</span>
+            </div>
+
+            <!-- Total Stars Badge -->
+            <div class="bg-amber-50 border border-amber-200/80 px-2 py-1 rounded-xl flex items-center gap-1 shadow-2xs">
+                <span class="text-xs">⭐</span>
+                <span id="totalStarsCount" class="text-xs font-black text-amber-600">0</span>
+            </div>
+
+            <!-- Settings Button -->
+            <button onclick="openSettingsModal()" class="btn-bounce bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-700 p-1.5 rounded-xl shadow-2xs flex items-center justify-center text-xs ml-0.5" title="設定・バックアップ・クラウド">
+                ⚙️
             </button>
         </div>
+    </div>
+</header>
 
-        <!-- TAB 1: DAILY CHECK SCREEN -->
-        <div id="tabContentCheck" class="space-y-5">
+<!-- MAIN CONTAINER -->
+<main class="max-w-4xl mx-auto px-4 pt-4 space-y-5">
 
-            <!-- TODAY FOCUS BANNER -->
-            <div class="card-soft rounded-3xl p-4 md:p-5 border-2 border-purple-200 bg-gradient-to-br from-white via-purple-50/40 to-pink-50/30">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div class="space-y-1">
-                        <div class="flex items-center gap-2">
-                            <span class="text-xs font-black bg-pink-500 text-white px-2.5 py-0.5 rounded-full shadow-xs">きょう</span>
-                            <span id="todayDateDisplay" class="text-base md:text-lg font-black text-purple-950">----年--月--日(--)</span>
-                        </div>
-                        <p class="text-xs text-gray-500 font-bold">れんしゅうしたら タップ！</p>
-                    </div>
+    <!-- NAVIGATION TABS -->
+    <div class="flex bg-purple-100/80 p-1.5 rounded-2xl border border-purple-200 gap-1">
+        <button id="tabBtn1" onclick="switchTab('check')" class="flex-1 py-2.5 rounded-xl font-black text-xs md:text-sm transition-all duration-200 flex items-center justify-center gap-1 bg-white text-purple-900 shadow-xs">
+            <span>✅</span> きょうのチェック
+        </button>
+        <button id="tabBtn2" onclick="switchTab('calendar')" class="flex-1 py-2.5 rounded-xl font-black text-xs md:text-sm transition-all duration-200 flex items-center justify-center gap-1 text-purple-600 hover:text-purple-900">
+            <span>📅</span> こんげつのスタンプ
+        </button>
+        <button id="tabBtn3" onclick="switchTab('history')" class="flex-1 py-2.5 rounded-xl font-black text-xs md:text-sm transition-all duration-200 flex items-center justify-center gap-1 text-purple-600 hover:text-purple-900">
+            <span>🏆</span> せいちょうのきろく
+        </button>
+    </div>
 
-                    <!-- Quick Check All Button -->
-                    <button onclick="checkAllForToday()" class="btn-bounce bg-gradient-to-r from-pink-400 via-purple-400 to-indigo-400 hover:from-pink-500 hover:to-indigo-500 text-white font-extrabold px-4 py-2.5 rounded-2xl shadow-md text-xs md:text-sm flex items-center justify-center gap-1.5 border border-white">
-                        <span>✨</span> きょうのチェックを ぜんぶつける！
-                    </button>
-                </div>
+    <!-- TAB 1: DAILY CHECK SCREEN -->
+    <div id="tabContentCheck" class="space-y-5">
 
-                <!-- Progress Bar Card -->
-                <div class="mt-4 pt-3 border-t border-purple-100/80">
-                    <div class="flex justify-between items-center mb-1">
-                        <span class="text-xs font-black text-purple-800 flex items-center gap-1">
-                            <span>🎯</span> こんしゅうの がんばり
-                        </span>
-                        <span id="weeklyProgressText" class="text-xs font-black text-purple-700">0% (0/0)</span>
-                    </div>
-                    <div class="w-full bg-purple-100 h-3.5 rounded-full overflow-hidden p-0.5 border border-purple-200 shadow-inner">
-                        <div id="weeklyProgressBar" class="bg-gradient-to-r from-purple-400 via-pink-400 to-yellow-400 h-full rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- TASK CARDS HEADER & ADD BUTTON -->
-            <div class="flex items-center justify-between">
-                <h2 class="text-base md:text-lg font-black text-gray-800 flex items-center gap-1.5">
-                    <span>🎼</span> こんしゅうの きょく・もくひょう
-                </h2>
-                <button onclick="addNewTask()" class="btn-bounce bg-teal-400 hover:bg-teal-500 text-white font-black px-3.5 py-2 rounded-2xl shadow-xs text-xs flex items-center gap-1">
-                    <span>➕</span> きょくを ふやす
-                </button>
-            </div>
-
-            <!-- TASKS LIST CONTAINER -->
-            <div id="tasksContainer" class="space-y-4">
-                <!-- Dynamically Generated Cards Here -->
-            </div>
-
-            <!-- WEEK COMPLETE / ARCHIVE BUTTON -->
-            <div class="pt-4 text-center">
-                <button onclick="openCompleteModal()" class="btn-bounce w-full sm:w-auto min-w-[280px] bg-gradient-to-r from-amber-400 via-orange-400 to-pink-500 hover:from-amber-500 hover:to-pink-600 text-white font-black text-base md:text-lg px-8 py-4 rounded-3xl shadow-lg border-2 border-white flex items-center justify-center gap-2 mx-auto">
-                    <span class="text-2xl">🎉</span> 1しゅうかんの れんしゅうを きろくする！
-                </button>
-                <p class="text-[11px] text-gray-400 font-bold mt-2">※きろくすると チェックがリセットされて、せいちょうのログに ほぞんされます</p>
-            </div>
-        </div>
-
-        <!-- TAB 2: MONTHLY STAMP CALENDAR SCREEN -->
-        <div id="tabContentCalendar" class="space-y-4 hidden">
-            <div class="card-soft rounded-3xl p-5 border-2 border-purple-200 space-y-4">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-purple-100 pb-3">
+        <!-- TODAY FOCUS BANNER -->
+        <div class="card-soft rounded-3xl p-4 md:p-5 border-2 border-purple-200 bg-gradient-to-br from-white via-purple-50/40 to-pink-50/30">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="space-y-1">
                     <div class="flex items-center gap-2">
-                        <span class="text-2xl">📅</span>
-                        <div>
-                            <div class="flex items-center gap-2">
-                                <h2 id="calendarMonthTitle" class="text-base md:text-lg font-black text-purple-950">----年--月のスタンプカード</h2>
-                                <div class="flex items-center gap-1">
-                                    <button onclick="changeCalendarMonth(-1)" class="btn-bounce bg-purple-100 hover:bg-purple-200 text-purple-800 text-xs font-black px-2 py-1 rounded-lg border border-purple-200" title="前月">◀</button>
-                                    <button onclick="resetCalendarToCurrentMonth()" class="btn-bounce bg-purple-50 hover:bg-purple-100 text-purple-700 text-[11px] font-black px-2 py-1 rounded-lg border border-purple-200">こんげつ</button>
-                                    <button onclick="changeCalendarMonth(1)" class="btn-bounce bg-purple-100 hover:bg-purple-200 text-purple-800 text-xs font-black px-2 py-1 rounded-lg border border-purple-200" title="次月">▶</button>
-                                </div>
-                            </div>
-                            <p class="text-xs text-gray-400 font-bold mt-0.5">💡タップで切り替え: 💮 → 👑(パーフェクト賞) → 🌸(がんばり賞) → 🏖️(おやすみ)</p>
-                        </div>
+                        <span class="text-xs font-black bg-pink-500 text-white px-2.5 py-0.5 rounded-full shadow-xs">きょう</span>
+                        <span id="todayDateDisplay" class="text-base md:text-lg font-black text-purple-950">----年--月--日(--)</span>
                     </div>
-                    <div class="flex flex-wrap items-center sm:flex-col sm:items-end gap-1.5 shrink-0">
-                        <span class="text-[11px] font-black bg-pink-100 text-pink-700 border border-pink-200 px-3 py-0.5 rounded-full">
-                            こんげつ <span id="monthlyPracticeDaysCount" class="text-xs font-black">0</span> にち たっせい！
-                        </span>
-                        <span class="text-[11px] font-black bg-amber-100 text-amber-800 border border-amber-300 px-2.5 py-0.5 rounded-full flex items-center gap-1">
-                            <span>👑</span> スペシャルスタンプ: <span id="perfectCountDisplay" class="text-xs font-black text-amber-900">0</span> かい
-                        </span>
-                    </div>
+                    <p class="text-xs text-gray-500 font-bold">れんしゅうしたら タップ！</p>
                 </div>
 
-                <!-- Calendar Grid -->
-                <div class="grid grid-cols-7 gap-1 md:gap-2 text-center text-xs font-black text-gray-400 pt-1">
-                    <div class="text-red-400">日</div>
-                    <div>月</div>
-                    <div>火</div>
-                    <div>水</div>
-                    <div>木</div>
-                    <div>金</div>
-                    <div class="text-blue-400">土</div>
-                </div>
-                <div id="calendarDaysGrid" class="grid grid-cols-7 gap-1 md:gap-2"></div>
+                <!-- Quick Check All Button -->
+                <button onclick="checkAllForToday()" class="btn-bounce bg-gradient-to-r from-pink-400 via-purple-400 to-indigo-400 hover:from-pink-500 hover:to-indigo-500 text-white font-extrabold px-4 py-2.5 rounded-2xl shadow-md text-xs md:text-sm flex items-center justify-center gap-1.5 border border-white">
+                    <span>✨</span> きょうのチェックを ぜんぶつける！
+                </button>
             </div>
-        </div>
 
-        <!-- TAB 3: GROWTH TIMELINE HISTORY SCREEN -->
-        <div id="tabContentHistory" class="space-y-4 hidden">
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-                <div class="flex items-center gap-2">
-                    <span class="text-2xl">🏆</span>
-                    <h2 class="text-base md:text-lg font-black text-gray-800">これまでのがんばり（せいちょうのきろく）</h2>
-                </div>
-                <div class="flex items-center gap-2">
-                    <span id="historyCountBadge" class="text-xs font-bold bg-pink-100 text-pink-600 px-3 py-1 rounded-full border border-pink-200">
-                        0かい ほぞん済み
+            <!-- Progress Bar Card -->
+            <div class="mt-4 pt-3 border-t border-purple-100/80">
+                <div class="flex justify-between items-center mb-1">
+                    <span class="text-xs font-black text-purple-800 flex items-center gap-1">
+                        <span>🎯</span> こんしゅうの がんばり
                     </span>
-                    <button onclick="exportHistoryCSV()" class="btn-bounce bg-emerald-500 hover:bg-emerald-600 text-white font-black text-xs px-3 py-1.5 rounded-xl shadow-xs flex items-center gap-1">
-                        <span>📥</span> きろくをダウンロード
-                    </button>
+                    <span id="weeklyProgressText" class="text-xs font-black text-purple-700">0% (0/0)</span>
+                </div>
+                <div class="w-full bg-purple-100 h-3.5 rounded-full overflow-hidden p-0.5 border border-purple-200 shadow-inner">
+                    <div id="weeklyProgressBar" class="bg-gradient-to-r from-purple-400 via-pink-400 to-yellow-400 h-full rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
                 </div>
             </div>
-
-            <div id="historyContainer" class="space-y-4"></div>
         </div>
-    </main>
 
-    <!-- MODAL: 設定＆バックアップ＆クラウド設定 -->
-    <div id="settingsModal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 hidden">
-        <div class="card-soft rounded-3xl p-6 w-full max-w-md border-4 border-purple-200 space-y-5 max-h-[90vh] overflow-y-auto">
-            <div class="flex justify-between items-center border-b border-purple-100 pb-2">
-                <h3 class="text-base font-black text-purple-950 flex items-center gap-2">
-                    <span>⚙️</span> せってい＆クラウド同期
-                </h3>
-                <button onclick="closeSettingsModal()" class="text-gray-400 hover:text-gray-600 font-bold text-lg px-2">✕</button>
-            </div>
+        <!-- TASK CARDS HEADER & ADD BUTTON -->
+        <div class="flex items-center justify-between">
+            <h2 class="text-base md:text-lg font-black text-gray-800 flex items-center gap-1.5">
+                <span>🎼</span> こんしゅうの きょく・もくひょう
+            </h2>
+            <button onclick="addNewTask()" class="btn-bounce bg-teal-400 hover:bg-teal-500 text-white font-black px-3.5 py-2 rounded-2xl shadow-xs text-xs flex items-center gap-1">
+                <span>➕</span> きょくを ふやす
+            </button>
+        </div>
 
-            <!-- お名前設定 -->
-            <div class="space-y-2 bg-purple-50/60 p-3.5 rounded-2xl border border-purple-100">
-                <label class="block text-xs font-black text-purple-900 flex items-center gap-1">
-                    <span>✏️</span> おなまえの へんこう
-                </label>
-                <div class="flex gap-2">
-                    <input type="text" id="childNameInput" placeholder="おなまえを にゅうりょくしてね" class="flex-1 px-3 py-2 rounded-xl border-2 border-purple-200 focus:border-purple-500 focus:outline-none font-bold text-gray-800 text-sm">
-                    <button onclick="saveName()" class="px-4 py-2 bg-purple-500 hover:bg-purple-600 font-bold text-white rounded-xl shadow-xs text-xs shrink-0">ほぞん</button>
-                </div>
-            </div>
+        <!-- TASKS LIST CONTAINER -->
+        <div id="tasksContainer" class="space-y-4">
+            <!-- Dynamically Generated Cards Here -->
+        </div>
 
-            <!-- クラウド同期（Firebase）設定 -->
-            <div class="space-y-3 bg-indigo-50/80 p-3.5 rounded-2xl border border-indigo-200">
-                <div class="space-y-1">
-                    <h4 class="text-xs font-black text-indigo-900 flex items-center justify-between">
-                        <span class="flex items-center gap-1">☁️ スマホ・タブレット自動同期設定</span>
-                        <span id="cloudModalStatusText" class="text-[10px] bg-gray-200 text-gray-700 px-2 py-0.5 rounded-full font-bold">未設定</span>
-                    </h4>
-                    <p class="text-[11px] text-indigo-700 font-bold">Firebaseの設定コード（JSON）を下に貼り付けると、スマホとタブレットで自動同期されます。</p>
-                </div>
+        <!-- WEEK COMPLETE / ARCHIVE BUTTON -->
+        <div class="pt-4 text-center">
+            <button onclick="openCompleteModal()" class="btn-bounce w-full sm:w-auto min-w-[280px] bg-gradient-to-r from-amber-400 via-orange-400 to-pink-500 hover:from-amber-500 hover:to-pink-600 text-white font-black text-base md:text-lg px-8 py-4 rounded-3xl shadow-lg border-2 border-white flex items-center justify-center gap-2 mx-auto">
+                <span class="text-2xl">🎉</span> 1しゅうかんの れんしゅうを きろくする！
+            </button>
+            <p class="text-[11px] text-gray-400 font-bold mt-2">※きろくすると チェックがリセットされて、せいちょうのログに ほぞんされます</p>
+        </div>
+    </div>
 
-                <div class="space-y-2">
-                    <textarea id="firebaseConfigInput" rows="4" placeholder='{"apiKey": "...", "databaseURL": "...", ...}' class="w-full p-2.5 rounded-xl border-2 border-indigo-200 focus:border-indigo-500 focus:outline-none font-mono text-[10px] text-gray-800 bg-white"></textarea>
-                    <button onclick="saveFirebaseConfig()" class="btn-bounce w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-black rounded-xl text-xs shadow-xs">
-                        🔗 クラウドに接続・保存
-                    </button>
-                </div>
-            </div>
-
-            <!-- データバックアップ＆復元 -->
-            <div class="space-y-3 bg-amber-50/60 p-3.5 rounded-2xl border border-amber-200/80">
-                <div class="space-y-1">
-                    <h4 class="text-xs font-black text-amber-900 flex items-center gap-1">
-                        <span>💾</span> 手動バックアップ（保存＆復元）
-                    </h4>
-                    <p class="text-[11px] text-gray-500 font-bold">バックアップファイル（JSON）の保存や復元ができます。</p>
-                </div>
-
-                <div class="space-y-2 pt-1">
-                    <button onclick="exportData()" class="btn-bounce w-full py-2.5 bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-500 hover:to-orange-500 text-white font-black rounded-xl shadow-xs text-xs flex items-center justify-center gap-1.5 border border-white">
-                        <span>📥</span> バックアップ保存（JSON書き出し）
-                    </button>
-
-                    <div class="relative">
-                        <input type="file" id="importFileInput" accept=".json,application/json,text/plain,*/*" onchange="importData(event)" class="hidden">
-                        <button onclick="document.getElementById('importFileInput').click()" class="btn-bounce w-full py-2.5 bg-white hover:bg-amber-100 text-amber-900 border-2 border-amber-300 font-black rounded-xl shadow-xs text-xs flex items-center justify-center gap-1.5">
-                            <span>📤</span> データ復元（JSON読み込み）
-                        </button>
+    <!-- TAB 2: MONTHLY STAMP CALENDAR SCREEN -->
+    <div id="tabContentCalendar" class="space-y-4 hidden">
+        <div class="card-soft rounded-3xl p-5 border-2 border-purple-200 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-purple-100 pb-3">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">📅</span>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h2 id="calendarMonthTitle" class="text-base md:text-lg font-black text-purple-950">----年--月のスタンプカード</h2>
+                            <div class="flex items-center gap-1">
+                                <button onclick="changeCalendarMonth(-1)" class="btn-bounce bg-purple-100 hover:bg-purple-200 text-purple-800 text-xs font-black px-2 py-1 rounded-lg border border-purple-200" title="前月">◀</button>
+                                <button onclick="resetCalendarToCurrentMonth()" class="btn-bounce bg-purple-50 hover:bg-purple-100 text-purple-700 text-[11px] font-black px-2 py-1 rounded-lg border border-purple-200">こんげつ</button>
+                                <button onclick="changeCalendarMonth(1)" class="btn-bounce bg-purple-100 hover:bg-purple-200 text-purple-800 text-xs font-black px-2 py-1 rounded-lg border border-purple-200" title="次月">▶</button>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-400 font-bold mt-0.5">💡タップで切り替え: 💮 → 👑(パーフェクト賞) → 🌸(がんばり賞) → 🏖️(おやすみ)</p>
                     </div>
                 </div>
+                <div class="flex flex-wrap items-center sm:flex-col sm:items-end gap-1.5 shrink-0">
+                    <span class="text-[11px] font-black bg-pink-100 text-pink-700 border border-pink-200 px-3 py-0.5 rounded-full">
+                        こんげつ <span id="monthlyPracticeDaysCount" class="text-xs font-black">0</span> にち たっせい！
+                    </span>
+                    <span class="text-[11px] font-black bg-amber-100 text-amber-800 border border-amber-300 px-2.5 py-0.5 rounded-full flex items-center gap-1">
+                        <span>👑</span> スペシャルスタンプ: <span id="perfectCountDisplay" class="text-xs font-black text-amber-900">0</span> かい
+                    </span>
+                </div>
             </div>
 
-            <div class="pt-1">
-                <button onclick="closeSettingsModal()" class="w-full py-3 bg-gray-100 font-bold text-gray-600 rounded-2xl hover:bg-gray-200 text-xs">とじる</button>
+            <!-- Calendar Grid -->
+            <div class="grid grid-cols-7 gap-1 md:gap-2 text-center text-xs font-black text-gray-400 pt-1">
+                <div class="text-red-400">日</div>
+                <div>月</div>
+                <div>火</div>
+                <div>水</div>
+                <div>木</div>
+                <div>金</div>
+                <div class="text-blue-400">土</div>
             </div>
+            <div id="calendarDaysGrid" class="grid grid-cols-7 gap-1 md:gap-2"></div>
         </div>
     </div>
 
-    <!-- MODAL 1.5: 100%達成お祝いポップアップモーダル -->
-    <div id="celebrationModal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 hidden">
-        <div class="card-soft rounded-3xl p-6 md:p-8 w-full max-w-md border-4 border-amber-300 space-y-6 text-center max-h-[90vh] overflow-y-auto">
-            <div class="text-6xl animate-bounce">👑</div>
+    <!-- TAB 3: GROWTH TIMELINE HISTORY SCREEN -->
+    <div id="tabContentHistory" class="space-y-4 hidden">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-2">
+                <span class="text-2xl">🏆</span>
+                <h2 class="text-base md:text-lg font-black text-gray-800">これまでのがんばり（せいちょうのきろく）</h2>
+            </div>
+            <div class="flex items-center gap-2">
+                <span id="historyCountBadge" class="text-xs font-bold bg-pink-100 text-pink-600 px-3 py-1 rounded-full border border-pink-200">
+                    0かい ほぞん済み
+                </span>
+                <button onclick="exportHistoryCSV()" class="btn-bounce bg-emerald-500 hover:bg-emerald-600 text-white font-black text-xs px-3 py-1.5 rounded-xl shadow-xs flex items-center gap-1">
+                    <span>📥</span> きろくをダウンロード
+                </button>
+            </div>
+        </div>
+
+        <div id="historyContainer" class="space-y-4"></div>
+    </div>
+</main>
+
+<!-- MODAL: 設定＆バックアップ＆クラウド設定 -->
+<div id="settingsModal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+    <div class="card-soft rounded-3xl p-6 w-full max-w-md border-4 border-purple-200 space-y-5 max-h-[90vh] overflow-y-auto">
+        <div class="flex justify-between items-center border-b border-purple-100 pb-2">
+            <h3 class="text-base font-black text-purple-950 flex items-center gap-2">
+                <span>⚙️</span> せってい＆クラウド同期
+            </h3>
+            <button onclick="closeSettingsModal()" class="text-gray-400 hover:text-gray-600 font-bold text-lg px-2">✕</button>
+        </div>
+
+        <!-- お名前設定 -->
+        <div class="space-y-2 bg-purple-50/60 p-3.5 rounded-2xl border border-purple-100">
+            <label class="block text-xs font-black text-purple-900 flex items-center gap-1">
+                <span>✏️</span> おなまえの へんこう
+            </label>
+            <div class="flex gap-2">
+                <input type="text" id="childNameInput" placeholder="おなまえを にゅうりょくしてね" class="flex-1 px-3 py-2 rounded-xl border-2 border-purple-200 focus:border-purple-500 focus:outline-none font-bold text-gray-800 text-sm">
+                <button onclick="saveName()" class="px-4 py-2 bg-purple-500 hover:bg-purple-600 font-bold text-white rounded-xl shadow-xs text-xs shrink-0">ほぞん</button>
+            </div>
+        </div>
+
+        <!-- クラウド同期（Firebase）設定 -->
+        <div class="space-y-3 bg-indigo-50/80 p-3.5 rounded-2xl border border-indigo-200">
+            <div class="space-y-1">
+                <h4 class="text-xs font-black text-indigo-900 flex items-center justify-between">
+                    <span class="flex items-center gap-1">☁️ スマホ・タブレット自動同期設定</span>
+                    <span id="cloudModalStatusText" class="text-[10px] bg-gray-200 text-gray-700 px-2 py-0.5 rounded-full font-bold">未設定</span>
+                </h4>
+                <p class="text-[11px] text-indigo-700 font-bold">Firebaseの設定コード（JSON）を下に貼り付けると、スマホとタブレットで自動同期されます。</p>
+            </div>
+
             <div class="space-y-2">
-                <h3 class="text-xl md:text-2xl font-black text-amber-600 leading-snug">
-                    こんしゅうもおつかれさま！<br>よくがんばりました！ 👑
-                </h3>
-                <p class="text-xs md:text-sm text-gray-600 font-bold leading-relaxed pt-1">
-                    こんしゅうの がんばりが 100% になりました！<br>とっても すばらしい えんそうだったね✨
-                </p>
-            </div>
-            <div class="pt-2">
-                <button onclick="closeCelebrationModal(); openCompleteModal();" class="btn-bounce w-full py-4 bg-gradient-to-r from-amber-400 via-orange-400 to-pink-500 hover:from-amber-500 hover:to-pink-600 text-white font-black text-sm md:text-base rounded-2xl shadow-lg border-2 border-white flex items-center justify-center gap-2">
-                    <span>🎉</span> 1しゅうかんの れんしゅうを きろくする！
+                <textarea id="firebaseConfigInput" rows="4" placeholder='{"apiKey": "...", "databaseURL": "...", ...}' class="w-full p-2.5 rounded-xl border-2 border-indigo-200 focus:border-indigo-500 focus:outline-none font-mono text-[10px] text-gray-800 bg-white"></textarea>
+                <button onclick="saveFirebaseConfig()" class="btn-bounce w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-black rounded-xl text-xs shadow-xs">
+                    🔗 クラウドに接続・保存
                 </button>
             </div>
         </div>
-    </div>
 
-    <!-- MODAL 2: 今週の練習完了モーダル -->
-    <div id="completeModal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 hidden">
-        <div class="card-soft rounded-3xl p-6 w-full max-w-lg border-4 border-amber-300 space-y-4 max-h-[90vh] overflow-y-auto">
-            <div class="text-center space-y-1">
-                <div id="completeModalIcon" class="text-4xl animate-bounce">🌟</div>
-                <h3 id="completeModalTitle" class="text-lg font-black text-amber-600">こんしゅうの れんしゅう きろく！</h3>
-                <p id="completeModalSubtitle" class="text-xs text-gray-500 font-bold">こんしゅうも とっても よくがんばりました！おうちのひとからの メッセージを そえて きろくしよう！</p>
+        <!-- データバックアップ＆復元 -->
+        <div class="space-y-3 bg-amber-50/60 p-3.5 rounded-2xl border border-amber-200/80">
+            <div class="space-y-1">
+                <h4 class="text-xs font-black text-amber-900 flex items-center gap-1">
+                    <span>💾</span> 手動バックアップ（保存＆復元）
+                </h4>
+                <p class="text-[11px] text-gray-500 font-bold">バックアップファイル（JSON）の保存や復元ができます。</p>
             </div>
 
-            <div class="text-left space-y-1 bg-amber-50/70 p-3 rounded-2xl border border-amber-200">
-                <label class="block text-xs font-black text-amber-900 flex items-center gap-1">
-                    <span>📅</span> きろくする ひづけ
-                </label>
-                <input type="date" id="completeDateInput" class="w-full p-2.5 rounded-xl border-2 border-amber-200 focus:border-amber-500 focus:outline-none text-xs text-gray-800 font-bold bg-white">
-            </div>
+            <div class="space-y-2 pt-1">
+                <button onclick="exportData()" class="btn-bounce w-full py-2.5 bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-500 hover:to-orange-500 text-white font-black rounded-xl shadow-xs text-xs flex items-center justify-center gap-1.5 border border-white">
+                    <span>📥</span> バックアップ保存（JSON書き出し）
+                </button>
 
-            <div class="text-left space-y-1.5">
-                <label class="block text-xs font-black text-purple-800 flex items-center gap-1">
-                    <span>💌</span> おうちのひとからの メッセージ
-                </label>
-                <input type="text" id="completeParentCommentInput" placeholder="（れい）こんしゅうも まいにち よくがんばったね！" class="w-full p-3 rounded-2xl border-2 border-purple-200 focus:border-purple-500 focus:outline-none text-xs text-gray-800 font-medium">
-            </div>
-
-            <div class="text-left space-y-1">
-                <span class="text-[11px] text-gray-400 font-bold">かんたん にゅうりょく：</span>
-                <div class="flex flex-wrap gap-1.5">
-                    <button onclick="setCompleteQuickComment('まいにち とっても よくがんばったね！✨')" class="text-[11px] bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200 px-2.5 py-1 rounded-full font-bold">まいにち とっても よくがんばったね！✨</button>
-                    <button onclick="setCompleteQuickComment('パーフェクトたっせい！すごすぎるよ！👑')" class="text-[11px] bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200 px-2.5 py-1 rounded-full font-bold">パーフェクトたっせい！すごすぎるよ！👑</button>
-                    <button onclick="setCompleteQuickComment('どんどん 上手になって すごいよ！🎵')" class="text-[11px] bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200 px-2.5 py-1 rounded-full font-bold">どんどん 上手になって すごいよ！🎵</button>
+                <div class="relative">
+                    <input type="file" id="importFileInput" accept=".json,application/json,text/plain,*/*" onchange="importData(event)" class="hidden">
+                    <button onclick="document.getElementById('importFileInput').click()" class="btn-bounce w-full py-2.5 bg-white hover:bg-amber-100 text-amber-900 border-2 border-amber-300 font-black rounded-xl shadow-xs text-xs flex items-center justify-center gap-1.5">
+                        <span>📤</span> データ復元（JSON読み込み）
+                    </button>
                 </div>
-            </div>
-
-            <div class="flex gap-2 pt-2">
-                <button onclick="closeCompleteModal()" class="flex-1 py-3 bg-gray-100 font-bold text-gray-600 rounded-2xl hover:bg-gray-200 text-xs">もどる</button>
-                <button onclick="confirmComplete()" class="flex-2 py-3 bg-gradient-to-r from-amber-400 via-orange-400 to-pink-500 hover:from-amber-500 hover:to-pink-600 font-black text-white rounded-2xl shadow-md text-xs md:text-sm">🎉 きろくして つぎのしゅうへ！</button>
             </div>
         </div>
-    </div>
 
-    <!-- MODAL 3: ごうかくおめでとうモーダル -->
-    <div id="passModal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 hidden">
-        <div class="card-soft rounded-3xl p-6 w-full max-w-md border-4 border-yellow-300 space-y-4 text-center max-h-[90vh] overflow-y-auto">
-            <div class="text-5xl animate-bounce">💮</div>
-            <h3 class="text-lg font-black text-amber-600">『<span id="passTaskTitle"></span>』をごうかく！</h3>
-            <p class="text-xs text-gray-500 font-bold">すごーい！ごうかく おめでとう！<br>がんばった きろくを せいちょうのきろくに のこすよ！</p>
-            
-            <div class="bg-amber-50/80 rounded-2xl p-3 text-xs text-left text-gray-700 space-y-1 border border-amber-200">
-                <div class="font-bold text-amber-900">🎯 もくひょう: <span id="passTaskGoal" class="font-medium text-gray-800"></span></div>
-                <div class="font-bold text-amber-900">⭐ こんしゅうの ほし: <span id="passTaskStars" class="font-black text-amber-600"></span> こ</div>
-            </div>
-
-            <div class="text-left space-y-1.5 bg-purple-50/70 p-3 rounded-2xl border border-purple-200">
-                <label class="block text-xs font-black text-purple-900 flex items-center gap-1">
-                    <span>📌</span> ごうかくしたあとの きょく
-                </label>
-                <div class="space-y-1.5 text-xs">
-                    <label class="flex items-center gap-2 cursor-pointer font-bold text-purple-950">
-                        <input type="radio" name="keepTaskOption" value="keep" checked class="accent-purple-600">
-                        <span>リストに のこして れんしゅうをつづける（💮がつくよ）</span>
-                    </label>
-                    <label class="flex items-center gap-2 cursor-pointer font-bold text-gray-600">
-                        <input type="radio" name="keepTaskOption" value="remove" class="accent-purple-600">
-                        <span>「こんしゅうの きょく」から はずす</span>
-                    </label>
-                </div>
-            </div>
-
-            <div class="text-left space-y-1.5">
-                <label class="block text-xs font-black text-purple-800 flex items-center gap-1">
-                    <span>💌</span> おうちのひとからの おいわいメッセージ
-                </label>
-                <input type="text" id="passParentCommentInput" placeholder="（れい）ごうかく おめでとう！すばらしい えんそうだったよ！" class="w-full p-3 rounded-2xl border-2 border-purple-200 focus:border-purple-500 focus:outline-none text-xs text-gray-800 font-medium">
-            </div>
-
-            <div class="text-left space-y-1">
-                <span class="text-[11px] text-gray-400 font-bold">かんたん にゅうりょく：</span>
-                <div class="flex flex-wrap gap-1.5">
-                    <button onclick="setPassQuickComment('ごうかく おめでとう！💮 すごいね！')" class="text-[11px] bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 px-2.5 py-1 rounded-full font-bold">ごうかく おめでとう！💮</button>
-                    <button onclick="setPassQuickComment('さいごまで すらすら ひけて かんどうしたよ！✨')" class="text-[11px] bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 px-2.5 py-1 rounded-full font-bold">すらすら ひけて かんどうしたよ！✨</button>
-                </div>
-            </div>
-
-            <div class="flex gap-2 pt-2">
-                <button onclick="closePassModal()" class="flex-1 py-3 bg-gray-100 font-bold text-gray-600 rounded-2xl hover:bg-gray-200 text-xs">もどる</button>
-                <button onclick="confirmPassTask()" class="flex-2 py-3 bg-gradient-to-r from-yellow-400 via-amber-400 to-orange-500 hover:from-yellow-500 hover:to-orange-600 font-black text-white rounded-2xl shadow-md text-xs md:text-sm">💮 ごうかくにして きろくする！</button>
-            </div>
+        <div class="pt-1">
+            <button onclick="closeSettingsModal()" class="w-full py-3 bg-gray-100 font-bold text-gray-600 rounded-2xl hover:bg-gray-200 text-xs">とじる</button>
         </div>
     </div>
+</div>
 
-    <!-- MODAL 4: 週跨ぎ未記録通知モーダル -->
-    <div id="unrecordedWeekModal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 hidden">
-        <div class="card-soft rounded-3xl p-6 w-full max-w-md border-4 border-purple-300 space-y-4 text-center">
-            <div class="text-4xl animate-bounce">📢</div>
-            <h3 class="text-lg font-black text-purple-950">せんしゅうの れんしゅうの きろく</h3>
-            <p class="text-xs text-gray-600 font-bold leading-relaxed">
-                あたらしい しゅうに なりました！<br>
-                せんしゅう がんばった れんしゅうの チェックが のこっています。<br>
-                いま きろくして せいちょうのノートに のこしますか？
+<!-- MODAL 1.5: 100%達成お祝いポップアップモーダル -->
+<div id="celebrationModal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+    <div class="card-soft rounded-3xl p-6 md:p-8 w-full max-w-md border-4 border-amber-300 space-y-6 text-center max-h-[90vh] overflow-y-auto">
+        <div class="text-6xl animate-bounce">👑</div>
+        <div class="space-y-2">
+            <h3 class="text-xl md:text-2xl font-black text-amber-600 leading-snug">
+                こんしゅうもおつかれさま！<br>よくがんばりました！ 👑
+            </h3>
+            <p class="text-xs md:text-sm text-gray-600 font-bold leading-relaxed pt-1">
+                こんしゅうの がんばりが 100% になりました！<br>とっても すばらしい えんそうだったね✨
             </p>
-
-            <div class="flex flex-col gap-2 pt-2">
-                <button onclick="closeUnrecordedWeekModal(); openCompleteModal();" class="w-full py-3 bg-gradient-to-r from-amber-400 to-pink-500 text-white font-black rounded-2xl shadow-md text-xs md:text-sm">
-                    🎉 せんしゅうの きろくを のこす！
-                </button>
-                <button onclick="closeUnrecordedWeekModal()" class="w-full py-2.5 bg-gray-100 font-bold text-gray-500 rounded-2xl hover:bg-gray-200 text-xs">
-                    あとで（きろくせずに つづける）
-                </button>
-            </div>
+        </div>
+        <div class="pt-2">
+            <button onclick="closeCelebrationModal(); openCompleteModal();" class="btn-bounce w-full py-4 bg-gradient-to-r from-amber-400 via-orange-400 to-pink-500 hover:from-amber-500 hover:to-pink-600 text-white font-black text-sm md:text-base rounded-2xl shadow-lg border-2 border-white flex items-center justify-center gap-2">
+                <span>🎉</span> 1しゅうかんの れんしゅうを きろくする！
+            </button>
         </div>
     </div>
+</div>
 
-    <script>
-        /* WEB AUDIO API FOR SOUND EFFECTS */
-        class SoundFX {
-            constructor() {
-                this.ctx = null;
-            }
+<!-- MODAL 2: 今週の練習完了モーダル -->
+<div id="completeModal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+    <div class="card-soft rounded-3xl p-6 w-full max-w-lg border-4 border-amber-300 space-y-4 max-h-[90vh] overflow-y-auto">
+        <div class="text-center space-y-1">
+            <div id="completeModalIcon" class="text-4xl animate-bounce">🌟</div>
+            <h3 id="completeModalTitle" class="text-lg font-black text-amber-600">こんしゅうの れんしゅう きろく！</h3>
+            <p id="completeModalSubtitle" class="text-xs text-gray-500 font-bold">こんしゅうも とっても よくがんばりました！おうちのひとからの メッセージを そえて きろくしよう！</p>
+        </div>
 
-            init() {
-                if (!this.ctx) {
-                    this.ctx = new (window.AudioContext || window.webkitAudioContext)();
-                }
-            }
+        <div class="text-left space-y-1 bg-amber-50/70 p-3 rounded-2xl border border-amber-200">
+            <label class="block text-xs font-black text-amber-900 flex items-center gap-1">
+                <span>📅</span> きろくする ひづけ
+            </label>
+            <input type="date" id="completeDateInput" class="w-full p-2.5 rounded-xl border-2 border-amber-200 focus:border-amber-500 focus:outline-none text-xs text-gray-800 font-bold bg-white">
+        </div>
 
-            playStarSound() {
-                try {
-                    this.init();
-                    const now = this.ctx.currentTime;
-                    const osc = this.ctx.createOscillator();
-                    const gain = this.ctx.createGain();
+        <div class="text-left space-y-1.5">
+            <label class="block text-xs font-black text-purple-800 flex items-center gap-1">
+                <span>💌</span> おうちのひとからの メッセージ
+            </label>
+            <input type="text" id="completeParentCommentInput" placeholder="（れい）こんしゅうも まいにち よくがんばったね！" class="w-full p-3 rounded-2xl border-2 border-purple-200 focus:border-purple-500 focus:outline-none text-xs text-gray-800 font-medium">
+        </div>
 
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(523.25, now);
-                    osc.frequency.exponentialRampToValueAtTime(1046.50, now + 0.15);
+        <div class="text-left space-y-1">
+            <span class="text-[11px] text-gray-400 font-bold">かんたん にゅうりょく：</span>
+            <div class="flex flex-wrap gap-1.5">
+                <button onclick="setCompleteQuickComment('まいにち とっても よくがんばったね！✨')" class="text-[11px] bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200 px-2.5 py-1 rounded-full font-bold">まいにち とっても よくがんばったね！✨</button>
+                <button onclick="setCompleteQuickComment('パーフェクトたっせい！すごすぎるよ！👑')" class="text-[11px] bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200 px-2.5 py-1 rounded-full font-bold">パーフェクトたっせい！すごすぎるよ！👑</button>
+                <button onclick="setCompleteQuickComment('どんどん 上手になって すごいよ！🎵')" class="text-[11px] bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200 px-2.5 py-1 rounded-full font-bold">どんどん 上手になって すごいよ！🎵</button>
+            </div>
+        </div>
 
-                    gain.gain.setValueAtTime(0.3, now);
-                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
+        <div class="flex gap-2 pt-2">
+            <button onclick="closeCompleteModal()" class="flex-1 py-3 bg-gray-100 font-bold text-gray-600 rounded-2xl hover:bg-gray-200 text-xs">もどる</button>
+            <button onclick="confirmComplete()" class="flex-2 py-3 bg-gradient-to-r from-amber-400 via-orange-400 to-pink-500 hover:from-amber-500 hover:to-pink-600 font-black text-white rounded-2xl shadow-md text-xs md:text-sm">🎉 きろくして つぎのしゅうへ！</button>
+        </div>
+    </div>
+</div>
 
-                    osc.connect(gain);
-                    gain.connect(this.ctx.destination);
+<!-- MODAL 3: ごうかくおめでとうモーダル -->
+<div id="passModal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+    <div class="card-soft rounded-3xl p-6 w-full max-w-md border-4 border-yellow-300 space-y-4 text-center max-h-[90vh] overflow-y-auto">
+        <div class="text-5xl animate-bounce">💮</div>
+        <h3 class="text-lg font-black text-amber-600">『<span id="passTaskTitle"></span>』をごうかく！</h3>
+        <p class="text-xs text-gray-500 font-bold">すごーい！ごうかく おめでとう！<br>がんばった きろくを せいちょうのきろくに のこすよ！</p>
+        
+        <div class="bg-amber-50/80 rounded-2xl p-3 text-xs text-left text-gray-700 space-y-1 border border-amber-200">
+            <div class="font-bold text-amber-900">🎯 もくひょう: <span id="passTaskGoal" class="font-medium text-gray-800"></span></div>
+            <div class="font-bold text-amber-900">⭐ こんしゅうの ほし: <span id="passTaskStars" class="font-black text-amber-600"></span> こ</div>
+        </div>
 
-                    osc.start(now);
-                    osc.stop(now + 0.2);
-                } catch(e) { console.log(e); }
-            }
+        <div class="text-left space-y-1.5">
+            <label class="block text-xs font-black text-purple-800 flex items-center gap-1">
+                <span>💌</span> おうちのひとからの おいわいメッセージ
+            </label>
+            <input type="text" id="passParentCommentInput" placeholder="（れい）ごうかく おめでとう！すばらしい えんそうだったよ！" class="w-full p-3 rounded-2xl border-2 border-purple-200 focus:border-purple-500 focus:outline-none text-xs text-gray-800 font-medium">
+        </div>
 
-            playUnstarSound() {
-                try {
-                    this.init();
-                    const now = this.ctx.currentTime;
-                    const osc = this.ctx.createOscillator();
-                    const gain = this.ctx.createGain();
+        <div class="text-left space-y-1">
+            <span class="text-[11px] text-gray-400 font-bold">かんたん にゅうりょく：</span>
+            <div class="flex flex-wrap gap-1.5">
+                <button onclick="setPassQuickComment('ごうかく おめでとう！💮 すごいね！')" class="text-[11px] bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 px-2.5 py-1 rounded-full font-bold">ごうかく おめでとう！💮</button>
+                <button onclick="setPassQuickComment('さいごまで すらすら ひけて かんどうしたよ！✨')" class="text-[11px] bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 px-2.5 py-1 rounded-full font-bold">すらすら ひけて かんどうしたよ！✨</button>
+            </div>
+        </div>
 
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(400, now);
-                    osc.frequency.exponentialRampToValueAtTime(250, now + 0.12);
+        <div class="flex gap-2 pt-2">
+            <button onclick="closePassModal()" class="flex-1 py-3 bg-gray-100 font-bold text-gray-600 rounded-2xl hover:bg-gray-200 text-xs">もどる</button>
+            <button onclick="confirmPassTask()" class="flex-2 py-3 bg-gradient-to-r from-yellow-400 via-amber-400 to-orange-500 hover:from-yellow-500 hover:to-orange-600 font-black text-white rounded-2xl shadow-md text-xs md:text-sm">💮 ごうかくにして きろくする！</button>
+        </div>
+    </div>
+</div>
 
-                    gain.gain.setValueAtTime(0.2, now);
-                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
+<!-- MODAL 4: 週跨ぎ未記録通知モーダル -->
+<div id="unrecordedWeekModal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+    <div class="card-soft rounded-3xl p-6 w-full max-w-md border-4 border-purple-300 space-y-4 text-center">
+        <div class="text-4xl animate-bounce">📢</div>
+        <h3 class="text-lg font-black text-purple-950">せんしゅうの れんしゅうの きろく</h3>
+        <p class="text-xs text-gray-600 font-bold leading-relaxed">
+            あたらしい しゅうに なりました！<br>
+            せんしゅう がんばった れんしゅうの チェックが のこっています。<br>
+            いま きろくして せいちょうのノートに のこしますか？
+        </p>
 
-                    osc.connect(gain);
-                    gain.connect(this.ctx.destination);
+        <div class="flex flex-col gap-2 pt-2">
+            <button onclick="closeUnrecordedWeekModal(); openCompleteModal();" class="w-full py-3 bg-gradient-to-r from-amber-400 to-pink-500 text-white font-black rounded-2xl shadow-md text-xs md:text-sm">
+                🎉 せんしゅうの きろくを のこす！
+            </button>
+            <button onclick="closeUnrecordedWeekModal()" class="w-full py-2.5 bg-gray-100 font-bold text-gray-500 rounded-2xl hover:bg-gray-200 text-xs">
+                あとで（きろくせずに つづける）
+            </button>
+        </div>
+    </div>
+</div>
 
-                    osc.start(now);
-                    osc.stop(now + 0.15);
-                } catch(e) { console.log(e); }
-            }
+<script>
+    /* WEB AUDIO API FOR SOUND EFFECTS */
+    class SoundFX {
+        constructor() {
+            this.ctx = null;
+        }
 
-            playCelebrationSound() {
-                try {
-                    this.init();
-                    const now = this.ctx.currentTime;
-                    const notes = [523.25, 659.25, 783.99, 1046.50];
-                    notes.forEach((freq, idx) => {
-                        const osc = this.ctx.createOscillator();
-                        const gain = this.ctx.createGain();
-
-                        osc.type = 'sine';
-                        osc.frequency.setValueAtTime(freq, now + idx * 0.08);
-
-                        gain.gain.setValueAtTime(0.25, now + idx * 0.08);
-                        gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.08 + 0.3);
-
-                        osc.connect(gain);
-                        gain.connect(this.ctx.destination);
-
-                        osc.start(now + idx * 0.08);
-                        osc.stop(now + idx * 0.08 + 0.3);
-                    });
-                } catch(e) { console.log(e); }
-            }
-
-            playFanfare() {
-                try {
-                    this.init();
-                    const now = this.ctx.currentTime;
-                    const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51];
-                    notes.forEach((freq, idx) => {
-                        const osc = this.ctx.createOscillator();
-                        const gain = this.ctx.createGain();
-
-                        osc.type = 'triangle';
-                        osc.frequency.setValueAtTime(freq, now + idx * 0.09);
-
-                        gain.gain.setValueAtTime(0.3, now + idx * 0.09);
-                        gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.09 + 0.35);
-
-                        osc.connect(gain);
-                        gain.connect(this.ctx.destination);
-
-                        osc.start(now + idx * 0.09);
-                        osc.stop(now + idx * 0.09 + 0.35);
-                    });
-                } catch(e) { console.log(e); }
+        init() {
+            if (!this.ctx) {
+                this.ctx = new (window.AudioContext || window.webkitAudioContext)();
             }
         }
 
-        const audio = new SoundFX();
-        const STORAGE_KEY = 'electone_renshuu_notebook_v6';
-        const FIREBASE_CONFIG_KEY = 'electone_firebase_config_v1';
-
-        const DAYS = [
-            { key: 'mon', label: '月', index: 1 },
-            { key: 'tue', label: '火', index: 2 },
-            { key: 'wed', label: '水', index: 3 },
-            { key: 'thu', label: '木', index: 4 },
-            { key: 'fri', label: '金', index: 5 },
-            { key: 'sat', label: '土', index: 6 },
-            { key: 'sun', label: '日', index: 0 }
-        ];
-
-        /* デフォルトデータ */
-        const defaultData = {
-            childName: "まりん",
-            tasks: [
-                {
-                    id: "task_1790766290355",
-                    title: "ぐれんげ",
-                    goal: "さいごまでかっこよく",
-                    category: "personal",
-                    days: { mon: true, tue: true, wed: true, thu: true, fri: "rest", sat: false, sun: false },
-                    isPassed: true
-                },
-                {
-                    id: "task_1790766292755",
-                    title: "unlasting",
-                    goal: "サビまでりょうて",
-                    category: "personal",
-                    days: { mon: true, tue: true, wed: true, thu: true, fri: "rest", sat: false, sun: false }
-                },
-                {
-                    id: "task_1790766294345",
-                    title: "※スケール",
-                    goal: "イ短調ひだりてとベース",
-                    category: "personal",
-                    days: { mon: true, tue: true, wed: true, thu: true, fri: "rest", sat: false, sun: false }
-                },
-                {
-                    id: "task_1792319351291",
-                    title: "ゴースト",
-                    goal: "りょうて",
-                    category: "personal",
-                    days: { mon: true, tue: true, wed: true, thu: true, fri: "rest", sat: false, sun: false }
-                },
-                {
-                    id: "task_1792319428889",
-                    title: "まつり",
-                    goal: "1パート（28ページまで）",
-                    category: "group",
-                    days: { mon: true, tue: true, wed: true, thu: true, fri: "rest", sat: false, sun: false }
-                },
-                {
-                    id: "task_1792319463572",
-                    title: "おはよう",
-                    goal: "りょうてカデンツ",
-                    category: "group",
-                    days: { mon: true, tue: true, wed: true, thu: true, fri: "rest", sat: false, sun: false }
-                }
-            ],
-            history: [],
-            dailyLog: {},
-            lastActiveWeekStart: "2026-10-26"
-        };
-
-        let appData = defaultData;
-        let selectedPassTaskId = null;
-        let autoModalTriggeredThisWeek = false;
-
-        let currentViewYear = new Date().getFullYear();
-        let currentViewMonth = new Date().getMonth();
-
-        /* FIREBASE CLOUD SYNC GLOBALS */
-        let firebaseDB = null;
-        let isRemoteUpdate = false;
-
-        function initFirebaseSync() {
+        playStarSound() {
             try {
-                const configStr = localStorage.getItem(FIREBASE_CONFIG_KEY);
-                if (!configStr) {
-                    updateCloudUIStatus(false, '未設定');
-                    return;
-                }
+                this.init();
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
 
-                const config = JSON.parse(configStr);
-                if (!config || !config.apiKey) {
-                    updateCloudUIStatus(false, '設定エラー');
-                    return;
-                }
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, now);
+                osc.frequency.exponentialRampToValueAtTime(1046.50, now + 0.15);
 
-                if (!firebase.apps.length) {
-                    firebase.initializeApp(config);
-                }
+                gain.gain.setValueAtTime(0.3, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
 
-                firebaseDB = firebase.database();
-                updateCloudUIStatus(true, '接続中...');
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
 
-                firebaseDB.ref('electone_diary_data').on('value', (snapshot) => {
-                    const data = snapshot.val();
-                    if (data) {
-                        isRemoteUpdate = true;
-                        appData = Object.assign({}, defaultData, data);
-                        saveDataToLocal();
-                        renderAll();
-                        isRemoteUpdate = false;
-                        updateCloudUIStatus(true, '同期中');
-                    } else {
-                        syncDataToCloud();
-                    }
-                }, (error) => {
-                    console.error("Firebase Read Error:", error);
-                    updateCloudUIStatus(false, 'エラー');
+                osc.start(now);
+                osc.stop(now + 0.2);
+            } catch(e) { console.log(e); }
+        }
+
+        playUnstarSound() {
+            try {
+                this.init();
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(400, now);
+                osc.frequency.exponentialRampToValueAtTime(250, now + 0.12);
+
+                gain.gain.setValueAtTime(0.2, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+
+                osc.start(now);
+                osc.stop(now + 0.15);
+            } catch(e) { console.log(e); }
+        }
+
+        playCelebrationSound() {
+            try {
+                this.init();
+                const now = this.ctx.currentTime;
+                const notes = [523.25, 659.25, 783.99, 1046.50];
+                notes.forEach((freq, idx) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+
+                    gain.gain.setValueAtTime(0.25, now + idx * 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.08 + 0.3);
+
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+
+                    osc.start(now + idx * 0.08);
+                    osc.stop(now + idx * 0.08 + 0.3);
                 });
+            } catch(e) { console.log(e); }
+        }
 
-            } catch (e) {
-                console.error("Firebase init failed:", e);
+        playFanfare() {
+            try {
+                this.init();
+                const now = this.ctx.currentTime;
+                const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51];
+                notes.forEach((freq, idx) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+
+                    gain.gain.setValueAtTime(0.3, now + idx * 0.09);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.09 + 0.35);
+
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+
+                    osc.start(now + idx * 0.09);
+                    osc.stop(now + idx * 0.09 + 0.35);
+                });
+            } catch(e) { console.log(e); }
+        }
+    }
+
+    const audio = new SoundFX();
+    const STORAGE_KEY = 'electone_renshuu_notebook_v6';
+    const FIREBASE_CONFIG_KEY = 'electone_firebase_config_v1';
+
+    const DAYS = [
+        { key: 'mon', label: '月', index: 1 },
+        { key: 'tue', label: '火', index: 2 },
+        { key: 'wed', label: '水', index: 3 },
+        { key: 'thu', label: '木', index: 4 },
+        { key: 'fri', label: '金', index: 5 },
+        { key: 'sat', label: '土', index: 6 },
+        { key: 'sun', label: '日', index: 0 }
+    ];
+
+    /* デフォルトデータ */
+    const defaultData = {
+        childName: "まりん",
+        tasks: [
+            {
+                id: "task_1790766290355",
+                title: "ぐれんげ",
+                goal: "さいごまでかっこよく",
+                category: "personal",
+                days: { mon: true, tue: true, wed: true, thu: true, fri: "rest", sat: false, sun: false },
+                isPassed: true
+            },
+            {
+                id: "task_1790766292755",
+                title: "unlasting",
+                goal: "サビまでりょうて",
+                category: "personal",
+                days: { mon: true, tue: true, wed: true, thu: true, fri: "rest", sat: false, sun: false }
+            },
+            {
+                id: "task_1790766294345",
+                title: "※スケール",
+                goal: "イ短調ひだりてとベース",
+                category: "personal",
+                days: { mon: true, tue: true, wed: true, thu: true, fri: "rest", sat: false, sun: false }
+            },
+            {
+                id: "task_1792319351291",
+                title: "ゴースト",
+                goal: "りょうて",
+                category: "personal",
+                days: { mon: true, tue: true, wed: true, thu: true, fri: "rest", sat: false, sun: false }
+            },
+            {
+                id: "task_1792319428889",
+                title: "まつり",
+                goal: "1パート（28ページまで）",
+                category: "group",
+                days: { mon: true, tue: true, wed: true, thu: true, fri: "rest", sat: false, sun: false }
+            },
+            {
+                id: "task_1792319463572",
+                title: "おはよう",
+                goal: "りょうてカデンツ",
+                category: "group",
+                days: { mon: true, tue: true, wed: true, thu: true, fri: "rest", sat: false, sun: false }
+            }
+        ],
+        history: [],
+        dailyLog: {},
+        lastActiveWeekStart: "2026-10-26"
+    };
+
+    let appData = defaultData;
+    let selectedPassTaskId = null;
+    let autoModalTriggeredThisWeek = false;
+
+    let currentViewYear = new Date().getFullYear();
+    let currentViewMonth = new Date().getMonth();
+
+    /* FIREBASE CLOUD SYNC GLOBALS */
+    let firebaseDB = null;
+    let isRemoteUpdate = false;
+
+    function initFirebaseSync() {
+        try {
+            const configStr = localStorage.getItem(FIREBASE_CONFIG_KEY);
+            if (!configStr) {
+                updateCloudUIStatus(false, '未設定');
+                return;
+            }
+
+            const config = JSON.parse(configStr);
+            if (!config || !config.apiKey) {
                 updateCloudUIStatus(false, '設定エラー');
-            }
-        }
-
-        function syncDataToCloud() {
-            if (firebaseDB && !isRemoteUpdate) {
-                try {
-                    firebaseDB.ref('electone_diary_data').set(appData)
-                        .then(() => updateCloudUIStatus(true, '同期中'))
-                        .catch(err => {
-                            console.error("Firebase write error:", err);
-                            updateCloudUIStatus(false, '送信失敗');
-                        });
-                } catch(e) {
-                    console.error("Sync to cloud error:", e);
-                }
-            }
-        }
-
-        function updateCloudUIStatus(connected, text) {
-            const dot = document.getElementById('cloudStatusDot');
-            const statusText = document.getElementById('cloudStatusText');
-            const modalText = document.getElementById('cloudModalStatusText');
-
-            if (connected) {
-                dot.className = "w-2 h-2 rounded-full bg-emerald-500 animate-pulse";
-                statusText.textContent = text || '同期中';
-                statusText.className = "text-[10px] font-bold text-emerald-700";
-                modalText.textContent = '🟢 接続中';
-                modalText.className = "text-[10px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-bold";
-            } else {
-                dot.className = "w-2 h-2 rounded-full bg-amber-500";
-                statusText.textContent = text || '未接続';
-                statusText.className = "text-[10px] font-bold text-amber-700";
-                modalText.textContent = '⚪ ' + (text || '未接続');
-                modalText.className = "text-[10px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-bold";
-            }
-        }
-
-        function saveFirebaseConfig() {
-            const val = document.getElementById('firebaseConfigInput').value.trim();
-            if (!val) {
-                localStorage.removeItem(FIREBASE_CONFIG_KEY);
-                alert('クラウド設定を解除しました。');
-                location.reload();
                 return;
             }
 
-            try {
-                let parsed = null;
-                if (val.startsWith('{')) {
-                    parsed = JSON.parse(val);
+            if (!firebase.apps.length) {
+                firebase.initializeApp(config);
+            }
+
+            firebaseDB = firebase.database();
+            updateCloudUIStatus(true, '接続中...');
+
+            firebaseDB.ref('electone_diary_data').on('value', (snapshot) => {
+                const data = snapshot.val();
+                if (data) {
+                    isRemoteUpdate = true;
+                    appData = Object.assign({}, defaultData, data);
+                    saveDataToLocal();
+                    renderAll();
+                    isRemoteUpdate = false;
+                    updateCloudUIStatus(true, '同期中');
                 } else {
-                    alert('正しいJSON形式で入力してください。');
-                    return;
+                    syncDataToCloud();
                 }
-
-                localStorage.setItem(FIREBASE_CONFIG_KEY, JSON.stringify(parsed));
-                alert('クラウド同期設定を保存しました！ページを再読み込みして接続します。');
-                location.reload();
-            } catch(e) {
-                alert('設定コードの形式が正しくありません。');
-                console.error(e);
-            }
-        }
-
-        function getMondayOfWeek(d = new Date()) {
-            const date = new Date(d);
-            const day = date.getDay();
-            const diff = date.getDate() - day + (day === 0 ? -6 : 1);
-            const monday = new Date(date.setDate(diff));
-            const yyyy = monday.getFullYear();
-            const mm = String(monday.getMonth() + 1).padStart(2, '0');
-            const dd = String(monday.getDate()).padStart(2, '0');
-            return `${yyyy}-${mm}-${dd}`;
-        }
-
-        function loadData() {
-            try {
-                const saved = localStorage.getItem(STORAGE_KEY);
-                if (saved) {
-                    appData = Object.assign({}, defaultData, JSON.parse(saved));
-                }
-            } catch(e) {
-                console.error("Failed to load data from localStorage:", e);
-            }
-
-            checkWeekTransition();
-            renderAll();
-            initFirebaseSync();
-        }
-
-        function saveDataToLocal() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-            } catch(e) {
-                console.error("Failed to save data to localStorage:", e);
-            }
-        }
-
-        function saveData() {
-            saveDataToLocal();
-            syncDataToCloud();
-        }
-
-        function checkWeekTransition() {
-            const currentMonday = getMondayOfWeek();
-            if (!appData.lastActiveWeekStart) {
-                appData.lastActiveWeekStart = currentMonday;
-                saveData();
-                return;
-            }
-
-            if (appData.lastActiveWeekStart !== currentMonday) {
-                let hasUnrecordedChecks = false;
-                appData.tasks.forEach(t => {
-                    DAYS.forEach(d => {
-                        if (t.days[d.key] === true) hasUnrecordedChecks = true;
-                    });
-                });
-
-                if (hasUnrecordedChecks) {
-                    setTimeout(() => {
-                        document.getElementById('unrecordedWeekModal').classList.remove('hidden');
-                    }, 500);
-                } else {
-                    // チェックがない場合は自動で今週に更新
-                    appData.lastActiveWeekStart = currentMonday;
-                    saveData();
-                }
-            }
-        }
-
-        function closeUnrecordedWeekModal() {
-            document.getElementById('unrecordedWeekModal').classList.add('hidden');
-            // モーダルを閉じたら基準日を今週にセットして二度とポップアップが出ないように修正
-            appData.lastActiveWeekStart = getMondayOfWeek();
-            saveData();
-        }
-
-        function getTodayInfo() {
-            const now = new Date();
-            const dayOfWeek = now.getDay();
-            const dayObj = DAYS.find(d => d.index === dayOfWeek) || DAYS[0];
-
-            const yyyy = now.getFullYear();
-            const mm = String(now.getMonth() + 1).padStart(2, '0');
-            const dd = String(now.getDate()).padStart(2, '0');
-            const ymd = `${yyyy}-${mm}-${dd}`;
-
-            const formattedDate = `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日(${dayObj.label})`;
-
-            return {
-                dayKey: dayObj.key,
-                ymd: ymd,
-                formattedDate: formattedDate,
-                year: yyyy,
-                month: now.getMonth() + 1,
-                date: now.getDate()
-            };
-        }
-
-        function switchTab(tab) {
-            document.getElementById('tabContentCheck').classList.add('hidden');
-            document.getElementById('tabContentCalendar').classList.add('hidden');
-            document.getElementById('tabContentHistory').classList.add('hidden');
-
-            const btn1 = document.getElementById('tabBtn1');
-            const btn2 = document.getElementById('tabBtn2');
-            const btn3 = document.getElementById('tabBtn3');
-
-            const activeClass = "bg-white text-purple-900 shadow-xs";
-            const inactiveClass = "text-purple-600 hover:text-purple-900";
-
-            btn1.className = "flex-1 py-2.5 rounded-xl font-black text-xs md:text-sm transition-all duration-200 flex items-center justify-center gap-1 " + (tab === 'check' ? activeClass : inactiveClass);
-            btn2.className = "flex-1 py-2.5 rounded-xl font-black text-xs md:text-sm transition-all duration-200 flex items-center justify-center gap-1 " + (tab === 'calendar' ? activeClass : inactiveClass);
-            btn3.className = "flex-1 py-2.5 rounded-xl font-black text-xs md:text-sm transition-all duration-200 flex items-center justify-center gap-1 " + (tab === 'history' ? activeClass : inactiveClass);
-
-            if (tab === 'check') {
-                document.getElementById('tabContentCheck').classList.remove('hidden');
-            } else if (tab === 'calendar') {
-                document.getElementById('tabContentCalendar').classList.remove('hidden');
-                renderCalendar();
-            } else if (tab === 'history') {
-                document.getElementById('tabContentHistory').classList.remove('hidden');
-                renderHistory();
-            }
-        }
-
-        function addNewTask() {
-            const newTask = {
-                id: 'task_' + Date.now(),
-                title: '',
-                goal: '',
-                category: 'personal',
-                days: { mon: false, tue: false, wed: false, thu: false, fri: false, sat: false, sun: false }
-            };
-            appData.tasks.push(newTask);
-            saveData();
-            renderTasks();
-            renderProgressBar();
-        }
-
-        function updateTaskTitle(id, val) {
-            const task = appData.tasks.find(t => t.id === id);
-            if (task) {
-                task.title = val;
-                saveData();
-            }
-        }
-
-        function updateTaskGoal(id, val) {
-            const task = appData.tasks.find(t => t.id === id);
-            if (task) {
-                task.goal = val;
-                saveData();
-            }
-        }
-
-        function toggleTaskCategory(id) {
-            const task = appData.tasks.find(t => t.id === id);
-            if (task) {
-                task.category = (task.category === 'group') ? 'personal' : 'group';
-                saveData();
-                renderTasks();
-            }
-        }
-
-        function deleteTask(id) {
-            appData.tasks = appData.tasks.filter(t => t.id !== id);
-            saveData();
-            renderTasks();
-            renderProgressBar();
-        }
-
-        function toggleDay(taskId, dayKey, btn) {
-            const task = appData.tasks.find(t => t.id === taskId);
-            if (!task) return;
-
-            const current = task.days[dayKey];
-            if (!current || current === false) {
-                task.days[dayKey] = true;
-                audio.playStarSound();
-            } else if (current === true) {
-                task.days[dayKey] = 'rest';
-                audio.playStarSound();
-            } else {
-                task.days[dayKey] = false;
-                audio.playUnstarSound();
-            }
-
-            const todayInfo = getTodayInfo();
-            if (dayKey === todayInfo.dayKey) {
-                const anyTodayChecked = appData.tasks.some(t => t.days[todayInfo.dayKey] === true);
-                if (anyTodayChecked) {
-                    if (!appData.dailyLog[todayInfo.ymd]) {
-                        appData.dailyLog[todayInfo.ymd] = true;
-                    }
-                } else {
-                    if (appData.dailyLog[todayInfo.ymd] === true) {
-                        delete appData.dailyLog[todayInfo.ymd];
-                    }
-                }
-            }
-
-            saveData();
-            renderTasks();
-            renderHeaderStats();
-            renderProgressBar();
-            checkAuto100PercentModal();
-        }
-
-        function checkAllForToday() {
-            const todayInfo = getTodayInfo();
-
-            appData.tasks.forEach(task => {
-                if (task.days[todayInfo.dayKey] !== 'rest') {
-                    task.days[todayInfo.dayKey] = true;
-                }
+            }, (error) => {
+                console.error("Firebase Read Error:", error);
+                updateCloudUIStatus(false, 'エラー');
             });
 
-            if (appData.tasks.length > 0) {
+        } catch (e) {
+            console.error("Firebase init failed:", e);
+            updateCloudUIStatus(false, '設定エラー');
+        }
+    }
+
+    function syncDataToCloud() {
+        if (firebaseDB && !isRemoteUpdate) {
+            try {
+                firebaseDB.ref('electone_diary_data').set(appData)
+                    .then(() => updateCloudUIStatus(true, '同期中'))
+                    .catch(err => {
+                        console.error("Firebase write error:", err);
+                        updateCloudUIStatus(false, '送信失敗');
+                    });
+            } catch(e) {
+                console.error("Sync to cloud error:", e);
+            }
+        }
+    }
+
+    function updateCloudUIStatus(connected, text) {
+        const dot = document.getElementById('cloudStatusDot');
+        const statusText = document.getElementById('cloudStatusText');
+        const modalText = document.getElementById('cloudModalStatusText');
+
+        if (connected) {
+            dot.className = "w-2 h-2 rounded-full bg-emerald-500 animate-pulse";
+            statusText.textContent = text || '同期中';
+            statusText.className = "text-[10px] font-bold text-emerald-700";
+            modalText.textContent = '🟢 接続中';
+            modalText.className = "text-[10px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-bold";
+        } else {
+            dot.className = "w-2 h-2 rounded-full bg-amber-500";
+            statusText.textContent = text || '未接続';
+            statusText.className = "text-[10px] font-bold text-amber-700";
+            modalText.textContent = '⚪ ' + (text || '未接続');
+            modalText.className = "text-[10px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-bold";
+        }
+    }
+
+    function saveFirebaseConfig() {
+        const val = document.getElementById('firebaseConfigInput').value.trim();
+        if (!val) {
+            localStorage.removeItem(FIREBASE_CONFIG_KEY);
+            alert('クラウド設定を解除しました。');
+            location.reload();
+            return;
+        }
+
+        try {
+            let parsed = null;
+            if (val.startsWith('{')) {
+                parsed = JSON.parse(val);
+            } else {
+                alert('正しいJSON形式で入力してください。');
+                return;
+            }
+
+            localStorage.setItem(FIREBASE_CONFIG_KEY, JSON.stringify(parsed));
+            alert('クラウド同期設定を保存しました！ページを再読み込みして接続します。');
+            location.reload();
+        } catch(e) {
+            alert('設定コードの形式が正しくありません。');
+            console.error(e);
+        }
+    }
+
+    function getMondayOfWeek(d = new Date()) {
+        const date = new Date(d);
+        const day = date.getDay();
+        const diff = date.getDate() - day + (day === 0 ? -6 : 1);
+        const monday = new Date(date.setDate(diff));
+        const yyyy = monday.getFullYear();
+        const mm = String(monday.getMonth() + 1).padStart(2, '0');
+        const dd = String(monday.getDate()).padStart(2, '0');
+        return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function loadData() {
+        try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                appData = Object.assign({}, defaultData, JSON.parse(saved));
+            }
+        } catch(e) {
+            console.error("Failed to load data from localStorage:", e);
+        }
+
+        checkWeekTransition();
+        renderAll();
+        initFirebaseSync();
+    }
+
+    function saveDataToLocal() {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+        } catch(e) {
+            console.error("Failed to save data to localStorage:", e);
+        }
+    }
+
+    function saveData() {
+        saveDataToLocal();
+        syncDataToCloud();
+    }
+
+    function checkWeekTransition() {
+        const currentMonday = getMondayOfWeek();
+        if (!appData.lastActiveWeekStart) {
+            appData.lastActiveWeekStart = currentMonday;
+            saveData();
+            return;
+        }
+
+        if (appData.lastActiveWeekStart !== currentMonday) {
+            let hasUnrecordedChecks = false;
+            appData.tasks.forEach(t => {
+                DAYS.forEach(d => {
+                    if (t.days[d.key] === true) hasUnrecordedChecks = true;
+                });
+            });
+
+            if (hasUnrecordedChecks) {
+                setTimeout(() => {
+                    document.getElementById('unrecordedWeekModal').classList.remove('hidden');
+                }, 500);
+            } else {
+                appData.lastActiveWeekStart = currentMonday;
+                saveData();
+            }
+        }
+    }
+
+    function closeUnrecordedWeekModal() {
+        document.getElementById('unrecordedWeekModal').classList.add('hidden');
+        appData.lastActiveWeekStart = getMondayOfWeek();
+        saveData();
+    }
+
+    function getTodayInfo() {
+        const now = new Date();
+        const dayOfWeek = now.getDay();
+        const dayObj = DAYS.find(d => d.index === dayOfWeek) || DAYS[0];
+
+        const yyyy = now.getFullYear();
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        const dd = String(now.getDate()).padStart(2, '0');
+        const ymd = `${yyyy}-${mm}-${dd}`;
+
+        const formattedDate = `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日(${dayObj.label})`;
+
+        return {
+            dayKey: dayObj.key,
+            ymd: ymd,
+            formattedDate: formattedDate,
+            year: yyyy,
+            month: now.getMonth() + 1,
+            date: now.getDate()
+        };
+    }
+
+    function switchTab(tab) {
+        document.getElementById('tabContentCheck').classList.add('hidden');
+        document.getElementById('tabContentCalendar').classList.add('hidden');
+        document.getElementById('tabContentHistory').classList.add('hidden');
+
+        const btn1 = document.getElementById('tabBtn1');
+        const btn2 = document.getElementById('tabBtn2');
+        const btn3 = document.getElementById('tabBtn3');
+
+        const activeClass = "bg-white text-purple-900 shadow-xs";
+        const inactiveClass = "text-purple-600 hover:text-purple-900";
+
+        btn1.className = "flex-1 py-2.5 rounded-xl font-black text-xs md:text-sm transition-all duration-200 flex items-center justify-center gap-1 " + (tab === 'check' ? activeClass : inactiveClass);
+        btn2.className = "flex-1 py-2.5 rounded-xl font-black text-xs md:text-sm transition-all duration-200 flex items-center justify-center gap-1 " + (tab === 'calendar' ? activeClass : inactiveClass);
+        btn3.className = "flex-1 py-2.5 rounded-xl font-black text-xs md:text-sm transition-all duration-200 flex items-center justify-center gap-1 " + (tab === 'history' ? activeClass : inactiveClass);
+
+        if (tab === 'check') {
+            document.getElementById('tabContentCheck').classList.remove('hidden');
+        } else if (tab === 'calendar') {
+            document.getElementById('tabContentCalendar').classList.remove('hidden');
+            renderCalendar();
+        } else if (tab === 'history') {
+            document.getElementById('tabContentHistory').classList.remove('hidden');
+            renderHistory();
+        }
+    }
+
+    function addNewTask() {
+        const newTask = {
+            id: 'task_' + Date.now(),
+            title: '',
+            goal: '',
+            category: 'personal',
+            days: { mon: false, tue: false, wed: false, thu: false, fri: false, sat: false, sun: false }
+        };
+        appData.tasks.push(newTask);
+        saveData();
+        renderTasks();
+        renderProgressBar();
+    }
+
+    function updateTaskTitle(id, val) {
+        const task = appData.tasks.find(t => t.id === id);
+        if (task) {
+            task.title = val;
+            saveData();
+        }
+    }
+
+    function updateTaskGoal(id, val) {
+        const task = appData.tasks.find(t => t.id === id);
+        if (task) {
+            task.goal = val;
+            saveData();
+        }
+    }
+
+    function toggleTaskCategory(id) {
+        const task = appData.tasks.find(t => t.id === id);
+        if (task) {
+            task.category = (task.category === 'group') ? 'personal' : 'group';
+            saveData();
+            renderTasks();
+        }
+    }
+
+    function deleteTask(id) {
+        appData.tasks = appData.tasks.filter(t => t.id !== id);
+        saveData();
+        renderTasks();
+        renderProgressBar();
+    }
+
+    function toggleDay(taskId, dayKey, btn) {
+        const task = appData.tasks.find(t => t.id === taskId);
+        if (!task) return;
+
+        const current = task.days[dayKey];
+        if (!current || current === false) {
+            task.days[dayKey] = true;
+            audio.playStarSound();
+        } else if (current === true) {
+            task.days[dayKey] = 'rest';
+            audio.playStarSound();
+        } else {
+            task.days[dayKey] = false;
+            audio.playUnstarSound();
+        }
+
+        const todayInfo = getTodayInfo();
+        if (dayKey === todayInfo.dayKey) {
+            const anyTodayChecked = appData.tasks.some(t => t.days[todayInfo.dayKey] === true);
+            if (anyTodayChecked) {
                 if (!appData.dailyLog[todayInfo.ymd]) {
                     appData.dailyLog[todayInfo.ymd] = true;
                 }
-            }
-
-            audio.playStarSound();
-            if (typeof confetti === 'function') {
-                confetti({ particleCount: 50, spread: 60, origin: { y: 0.7 } });
-            }
-
-            saveData();
-            renderTasks();
-            renderHeaderStats();
-            renderProgressBar();
-            checkAuto100PercentModal();
-        }
-
-        function getWeeklyProgressStats() {
-            let checkedStars = 0;
-            let maxStars = 0;
-
-            appData.tasks.forEach(t => {
-                DAYS.forEach(d => {
-                    const status = t.days[d.key];
-                    if (status === true) {
-                        checkedStars++;
-                        maxStars++;
-                    } else if (status !== 'rest') {
-                        maxStars++;
-                    }
-                });
-            });
-
-            const percent = maxStars > 0 ? Math.min(100, Math.round((checkedStars / maxStars) * 100)) : 0;
-            return { percent, checkedStars, maxStars };
-        }
-
-        function checkAuto100PercentModal() {
-            const stats = getWeeklyProgressStats();
-            if (stats.percent === 100 && stats.maxStars > 0 && !autoModalTriggeredThisWeek) {
-                autoModalTriggeredThisWeek = true;
-                setTimeout(() => {
-                    openCelebrationModal();
-                }, 400);
-            }
-        }
-
-        function openCelebrationModal() {
-            document.getElementById('celebrationModal').classList.remove('hidden');
-            audio.playCelebrationSound();
-        }
-
-        function closeCelebrationModal() {
-            document.getElementById('celebrationModal').classList.add('hidden');
-        }
-
-        function openSettingsModal() {
-            document.getElementById('childNameInput').value = appData.childName || '';
-            const conf = localStorage.getItem(FIREBASE_CONFIG_KEY);
-            document.getElementById('firebaseConfigInput').value = conf ? JSON.stringify(JSON.parse(conf), null, 2) : '';
-            document.getElementById('settingsModal').classList.remove('hidden');
-        }
-
-        function closeSettingsModal() {
-            document.getElementById('settingsModal').classList.add('hidden');
-        }
-
-        function saveName() {
-            const val = document.getElementById('childNameInput').value.trim();
-            if (val) {
-                appData.childName = val;
-                saveData();
-                renderHeaderStats();
-                alert('おなまえを ほぞんしました！');
-            }
-        }
-
-        function exportData() {
-            try {
-                const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appData, null, 2));
-                const downloadAnchor = document.createElement('a');
-                const today = new Date().toISOString().slice(0, 10);
-                downloadAnchor.setAttribute("href", dataStr);
-                downloadAnchor.setAttribute("download", `electone_nikki_backup_${today}.json`);
-                document.body.appendChild(downloadAnchor);
-                downloadAnchor.click();
-                downloadAnchor.remove();
-            } catch(e) {
-                alert('バックアップの保存に失敗しました。');
-                console.error(e);
-            }
-        }
-
-        function exportHistoryCSV() {
-            if (!appData.history || appData.history.length === 0) {
-                alert('ダウンロードできる 成長の記録が まだありません。');
-                return;
-            }
-
-            try {
-                let csvRows = [];
-                csvRows.push(['日付', '種類', '曲名', 'カテゴリ', '目標', '達成日数', '保護者メッセージ'].map(v => `"${v}"`).join(','));
-
-                appData.history.forEach(item => {
-                    const dateStr = item.date || '';
-                    const parentComment = item.parentComment || '';
-                    const typeStr = item.isPerfect ? 'パーフェクト達成👑' : (item.isSevenDays ? '7日達成🌸' : (item.isPassed ? '合格💮' : '週記録🎉'));
-
-                    item.tasks.forEach(t => {
-                        const title = t.title || '';
-                        const cat = (t.category === 'group') ? 'グループ' : '個人';
-                        const goal = t.goal || '';
-                        const checked = t.checkedCount || 0;
-
-                        const row = [dateStr, typeStr, title, cat, goal, `${checked}日`, parentComment];
-                        csvRows.push(row.map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
-                    });
-                });
-
-                const csvString = '\uFEFF' + csvRows.join('\r\n');
-                const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
-                const url = URL.createObjectURL(blob);
-                
-                const link = document.createElement('a');
-                const today = new Date().toISOString().slice(0, 10);
-                link.setAttribute('href', url);
-                link.setAttribute('download', `成長の記録_${appData.childName || 'がんばりやさん'}_${today}.csv`);
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-            } catch(e) {
-                alert('成長の記録のダウンロードに失敗しました。');
-                console.error(e);
-            }
-        }
-
-        function importData(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                try {
-                    const importedData = JSON.parse(e.target.result);
-                    if (importedData && typeof importedData === 'object' && importedData.tasks) {
-                        if (confirm('現在のデータが上書きされます。バックアップデータを読み込みますか？')) {
-                            appData = Object.assign({}, defaultData, importedData);
-                            saveData();
-                            renderAll();
-                            alert('データを復元しました！');
-                            closeSettingsModal();
-                        }
-                    } else {
-                        alert('正しいバックアップファイルではありません。');
-                    }
-                } catch(err) {
-                    alert('ファイルの読み込みに失敗しました。');
-                    console.error(err);
-                }
-                event.target.value = '';
-            };
-            reader.readAsText(file);
-        }
-
-        function openCompleteModal() {
-            const stats = getWeeklyProgressStats();
-            const iconEl = document.getElementById('completeModalIcon');
-            const titleEl = document.getElementById('completeModalTitle');
-            const subTitleEl = document.getElementById('completeModalSubtitle');
-
-            if (stats.percent === 100 && stats.maxStars > 0) {
-                iconEl.textContent = '👑';
-                titleEl.textContent = '100% パーフェクト たっせい！';
-                titleEl.className = 'text-lg font-black text-amber-600';
-                subTitleEl.textContent = 'ぜんぶの ほしを あつめたよ！カレンダーに【スペシャルスタンプ👑】が おされます！';
             } else {
-                iconEl.textContent = '🌟';
-                titleEl.textContent = 'こんしゅうの れんしゅう きろく！';
-                titleEl.className = 'text-lg font-black text-amber-600';
-                subTitleEl.textContent = 'こんしゅうも とっても よくがんばりました！おうちのひとからの メッセージを そえて きろくしよう！';
-            }
-
-            const todayStr = new Date().toISOString().slice(0, 10);
-            document.getElementById('completeDateInput').value = todayStr;
-
-            document.getElementById('completeParentCommentInput').value = '';
-            document.getElementById('completeModal').classList.remove('hidden');
-        }
-
-        function closeCompleteModal() {
-            document.getElementById('completeModal').classList.add('hidden');
-        }
-
-        function setCompleteQuickComment(text) {
-            document.getElementById('completeParentCommentInput').value = text;
-        }
-
-        function confirmComplete() {
-            const stats = getWeeklyProgressStats();
-            const isPerfect = (stats.percent === 100 && stats.maxStars > 0);
-
-            let isSevenDays = false;
-            if (appData.tasks.length > 0) {
-                isSevenDays = DAYS.every(d => {
-                    return appData.tasks.some(t => t.days[d.key] === true);
-                });
-            }
-
-            let totalStarsThisWeek = 0;
-            const taskSummaries = appData.tasks.map(t => {
-                let checkedCount = 0;
-                DAYS.forEach(d => { if (t.days[d.key] === true) checkedCount++; });
-                totalStarsThisWeek += checkedCount;
-                return {
-                    title: t.title || '無題の曲',
-                    goal: t.goal || '（目標未設定）',
-                    category: t.category || 'personal',
-                    checkedCount: checkedCount
-                };
-            });
-
-            const comment = document.getElementById('completeParentCommentInput').value.trim();
-
-            const inputDateVal = document.getElementById('completeDateInput').value;
-            let targetDate = new Date();
-            if (inputDateVal) {
-                const parts = inputDateVal.split('-');
-                if (parts.length === 3) {
-                    targetDate = new Date(parts[0], parts[1] - 1, parts[2]);
+                if (appData.dailyLog[todayInfo.ymd] === true) {
+                    delete appData.dailyLog[todayInfo.ymd];
                 }
             }
+        }
 
-            const yyyy = targetDate.getFullYear();
-            const mm = String(targetDate.getMonth() + 1).padStart(2, '0');
-            const dd = String(targetDate.getDate()).padStart(2, '0');
-            const ymd = `${yyyy}-${mm}-${dd}`;
+        saveData();
+        renderTasks();
+        renderHeaderStats();
+        renderProgressBar();
+        checkAuto100PercentModal();
+    }
 
-            const formattedDateStr = targetDate.toLocaleDateString('ja-JP', {
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric',
-                weekday: 'short'
-            });
+    function checkAllForToday() {
+        const todayInfo = getTodayInfo();
 
-            if (isPerfect) {
-                appData.dailyLog[ymd] = 'perfect';
-            } else if (isSevenDays) {
-                appData.dailyLog[ymd] = 'good';
-            } else if (!appData.dailyLog[ymd]) {
-                appData.dailyLog[ymd] = true;
+        appData.tasks.forEach(task => {
+            if (task.days[todayInfo.dayKey] !== 'rest') {
+                task.days[todayInfo.dayKey] = true;
             }
+        });
 
-            const historyItem = {
-                id: 'hist_' + Date.now(),
-                date: formattedDateStr,
-                parentComment: comment || (isPerfect ? 'パーフェクト達成！ほんとうに すごいね！👑' : (isSevenDays ? '7日れんぞく れんしゅう たっせい！🌸 すごい！' : 'こんしゅうも よくがんばりました！✨')),
-                tasks: taskSummaries,
-                totalStars: totalStarsThisWeek,
-                isPerfect: isPerfect,
-                isSevenDays: isSevenDays
-            };
-
-            appData.history.unshift(historyItem);
-
-            appData.tasks.forEach(t => {
-                DAYS.forEach(d => t.days[d.key] = false);
-            });
-
-            // 記録完了時に基準日を今週に更新
-            appData.lastActiveWeekStart = getMondayOfWeek();
-            autoModalTriggeredThisWeek = false;
-
-            saveData();
-            closeCompleteModal();
-            renderAll();
-
-            audio.playFanfare();
-            if (typeof confetti === 'function') {
-                confetti({
-                    particleCount: isPerfect ? 180 : (isSevenDays ? 140 : 100),
-                    spread: isPerfect ? 100 : 70,
-                    origin: { y: 0.5 }
-                });
+        if (appData.tasks.length > 0) {
+            if (!appData.dailyLog[todayInfo.ymd]) {
+                appData.dailyLog[todayInfo.ymd] = true;
             }
         }
 
-        function openPassModal(taskId) {
-            const task = appData.tasks.find(t => t.id === taskId);
-            if (!task) return;
-
-            selectedPassTaskId = taskId;
-            let starsCount = 0;
-            DAYS.forEach(d => { if (task.days[d.key] === true) starsCount++; });
-
-            document.getElementById('passTaskTitle').textContent = task.title || '無題の曲';
-            document.getElementById('passTaskGoal').textContent = task.goal || '（目標未設定）';
-            document.getElementById('passTaskStars').textContent = starsCount;
-            document.getElementById('passParentCommentInput').value = '';
-
-            document.getElementById('passModal').classList.remove('hidden');
+        audio.playStarSound();
+        if (typeof confetti === 'function') {
+            confetti({ particleCount: 50, spread: 60, origin: { y: 0.7 } });
         }
 
-        function closePassModal() {
-            selectedPassTaskId = null;
-            document.getElementById('passModal').classList.add('hidden');
-        }
+        saveData();
+        renderTasks();
+        renderHeaderStats();
+        renderProgressBar();
+        checkAuto100PercentModal();
+    }
 
-        function setPassQuickComment(text) {
-            document.getElementById('passParentCommentInput').value = text;
-        }
+    function getWeeklyProgressStats() {
+        let checkedStars = 0;
+        let maxStars = 0;
 
-        function confirmPassTask() {
-            if (!selectedPassTaskId) return;
-
-            const task = appData.tasks.find(t => t.id === selectedPassTaskId);
-            if (!task) return;
-
-            let starsCount = 0;
-            DAYS.forEach(d => { if (task.days[d.key] === true) starsCount++; });
-
-            const comment = document.getElementById('passParentCommentInput').value.trim();
-            const keepOption = document.querySelector('input[name="keepTaskOption"]:checked')?.value || 'keep';
-
-            const todayStr = new Date().toLocaleDateString('ja-JP', {
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric',
-                weekday: 'short'
-            });
-
-            const record = {
-                id: 'hist_pass_' + Date.now(),
-                date: todayStr,
-                isPassed: true,
-                parentComment: comment || 'ごうかく おめでとう！よく がんばったね！💮',
-                tasks: [{
-                    title: task.title || '無題の曲',
-                    goal: task.goal || '（目標未設定）',
-                    category: task.category || 'personal',
-                    checkedCount: starsCount
-                }],
-                totalStars: starsCount
-            };
-
-            appData.history.unshift(record);
-
-            if (keepOption === 'keep') {
-                task.isPassed = true;
-            } else {
-                appData.tasks = appData.tasks.filter(t => t.id !== selectedPassTaskId);
-            }
-
-            saveData();
-            closePassModal();
-            renderAll();
-
-            audio.playFanfare();
-            if (typeof confetti === 'function') {
-                confetti({ particleCount: 120, spread: 80, origin: { y: 0.5 } });
-            }
-        }
-
-        function renderHeaderStats() {
-            document.getElementById('childNameDisplay').textContent = appData.childName || 'がんばりやさん';
-
-            let activeStars = 0;
-            appData.tasks.forEach(t => {
-                DAYS.forEach(d => { if (t.days[d.key] === true) activeStars++; });
-            });
-
-            let historyStars = 0;
-            appData.history.forEach(h => {
-                historyStars += (h.totalStars || 0);
-            });
-
-            const totalStars = activeStars + historyStars;
-            document.getElementById('totalStarsCount').textContent = totalStars;
-
-            let perfectCount = 0;
-            appData.history.forEach(h => {
-                if (h.isPerfect) perfectCount++;
-            });
-            document.getElementById('perfectCountHeaderDisplay').textContent = `${perfectCount}かい`;
-
-            let streak = 0;
-            const today = new Date();
-            for (let i = 0; i < 365; i++) {
-                const d = new Date();
-                d.setDate(today.getDate() - i);
-                const yyyy = d.getFullYear();
-                const mm = String(d.getMonth() + 1).padStart(2, '0');
-                const dd = String(d.getDate()).padStart(2, '0');
-                const key = `${yyyy}-${mm}-${dd}`;
-
-                const logValue = appData.dailyLog[key];
-                if (logValue === true || logValue === 'perfect' || logValue === 'good') {
-                    streak++;
-                } else if (logValue === 'rest') {
-                    continue;
-                } else {
-                    if (i === 0) continue;
-                    break;
+        appData.tasks.forEach(t => {
+            DAYS.forEach(d => {
+                const status = t.days[d.key];
+                if (status === true) {
+                    checkedStars++;
+                    maxStars++;
+                } else if (status !== 'rest') {
+                    maxStars++;
                 }
-            }
-            document.getElementById('streakCountDisplay').textContent = `${streak}にち`;
-        }
-
-        function renderProgressBar() {
-            const stats = getWeeklyProgressStats();
-            document.getElementById('weeklyProgressText').textContent = `${stats.percent}% (${stats.checkedStars}/${stats.maxStars})`;
-            document.getElementById('weeklyProgressBar').style.width = `${stats.percent}%`;
-        }
-
-        function renderTasks() {
-            const container = document.getElementById('tasksContainer');
-            container.innerHTML = '';
-            const todayInfo = getTodayInfo();
-
-            if (appData.tasks.length === 0) {
-                container.innerHTML = `
-                    <div class="card-soft rounded-3xl p-8 text-center border-2 border-dashed border-purple-200">
-                        <div class="text-4xl mb-2">🎹</div>
-                        <p class="font-bold text-gray-600 mb-2">こんしゅうの きょくが とうろくされていません</p>
-                        <p class="text-xs text-gray-400 mb-4">うえの「きょくを ふやす」ボタンから れんしゅうする きょくを ついかしてね！</p>
-                        <button onclick="addNewTask()" class="bg-purple-500 text-white text-xs font-bold px-4 py-2.5 rounded-2xl shadow-xs">＋ きょくを ついかする</button>
-                    </div>
-                `;
-                return;
-            }
-
-            appData.tasks.forEach((task, index) => {
-                const card = document.createElement('div');
-                card.className = 'card-soft rounded-3xl p-4 md:p-5 border-2 border-white space-y-4 transition-all duration-200';
-
-                let taskStars = 0;
-                DAYS.forEach(d => { if (task.days[d.key] === true) taskStars++; });
-
-                const isGroup = (task.category === 'group');
-
-                card.innerHTML = `
-                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-purple-100 pb-3">
-                        <div class="flex-1 space-y-1.5">
-                            <div class="flex items-center gap-1.5 flex-wrap">
-                                <span class="bg-purple-100 text-purple-700 text-xs font-black px-2.5 py-1 rounded-lg shrink-0">きょく ${index + 1}</span>
-                                
-                                <button onclick="toggleTaskCategory('${task.id}')" 
-                                    class="btn-bounce text-xs font-black px-2.5 py-1 rounded-xl shadow-2xs border transition-all flex items-center gap-1 shrink-0 ${
-                                        isGroup 
-                                        ? 'bg-indigo-100 text-indigo-700 border-indigo-200 hover:bg-indigo-200' 
-                                        : 'bg-emerald-100 text-emerald-800 border-emerald-200 hover:bg-emerald-200'
-                                    }">
-                                    <span>${isGroup ? '👥 グループ' : '👤 こじん'}</span>
-                                </button>
-
-                                <input type="text" value="${escapeHtml(task.title)}" onchange="updateTaskTitle('${task.id}', this.value)" 
-                                    placeholder="きょくめい（例：ミッキーマウス・マーチ）" 
-                                    class="flex-1 font-black text-base md:text-lg text-purple-950 bg-transparent border-b-2 border-transparent hover:border-purple-200 focus:border-purple-500 focus:bg-white focus:outline-none rounded px-1 transition-all min-w-[150px]">
-                                
-                                ${task.isPassed ? '<span class="bg-amber-100 text-amber-900 border border-amber-300 font-black text-xs px-2.5 py-0.5 rounded-full flex items-center gap-0.5 shadow-2xs">💮 ごうかく済み</span>' : ''}
-                            </div>
-                            <div class="flex items-start gap-1 text-xs text-gray-600 pl-1">
-                                <span class="text-amber-500 font-black mt-0.5 shrink-0">🎯 もくひょう:</span>
-                                <input type="text" value="${escapeHtml(task.goal)}" onchange="updateTaskGoal('${task.id}', this.value)" 
-                                    placeholder="もくひょう（例：りょうてで 4しょうせつめまで）" 
-                                    class="w-full text-gray-700 font-medium bg-transparent border-b border-transparent hover:border-gray-300 focus:border-purple-400 focus:bg-white focus:outline-none rounded px-1 transition-all">
-                            </div>
-                        </div>
-
-                        <div class="flex items-center justify-between md:justify-end gap-2 shrink-0">
-                            <button onclick="openPassModal('${task.id}')" class="btn-bounce bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400 hover:from-amber-500 hover:to-orange-500 text-amber-950 font-black text-xs px-3 py-1.5 rounded-xl shadow-xs border border-amber-300/80 flex items-center gap-1">
-                                <span>💮</span> ごうかく！
-                            </button>
-                            <span class="text-xs font-black bg-amber-50 text-amber-700 border border-amber-200 px-2.5 py-1 rounded-full">
-                                ⭐ ${taskStars} / 7
-                            </span>
-                            <button onclick="deleteTask('${task.id}')" class="text-gray-300 hover:text-red-500 p-1 rounded-xl hover:bg-red-50 transition-colors text-sm" title="けす">
-                                🗑️
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-7 gap-1 md:gap-2.5">
-                        ${DAYS.map(day => {
-                            const dayVal = task.days[day.key];
-                            const isStar = (dayVal === true);
-                            const isRest = (dayVal === 'rest');
-                            const isToday = (day.key === todayInfo.dayKey);
-
-                            let btnBgClass = 'bg-gray-50/90 border-gray-200 text-gray-400 hover:bg-gray-100';
-                            if (isStar) {
-                                btnBgClass = 'bg-gradient-to-b from-amber-100 to-yellow-200 border-amber-300 text-amber-900 shadow-xs';
-                            } else if (isRest) {
-                                btnBgClass = 'bg-sky-100/90 border-sky-300 text-sky-800 shadow-xs';
-                            }
-
-                            return `
-                                <button onclick="toggleDay('${task.id}', '${day.key}', this)" 
-                                    class="btn-bounce relative flex flex-col items-center justify-center p-1.5 md:p-2 rounded-2xl border-2 transition-all duration-200 ${btnBgClass} ${isToday ? 'today-glow ring-2 ring-pink-400 border-pink-400' : ''}">
-                                    
-                                    ${isToday ? '<span class="absolute -top-2.5 bg-pink-500 text-white text-[9px] font-black px-1.5 py-0.2 rounded-full shadow-xs">きょう</span>' : ''}
-
-                                    <span class="text-[11px] font-black mb-1 ${isStar ? 'text-amber-900' : (isRest ? 'text-sky-900' : (isToday ? 'text-pink-600' : 'text-gray-400'))}">${day.label}</span>
-                                    <span class="text-2xl md:text-3xl leading-none ${isStar ? 'star-pop' : ''}">
-                                        ${isStar ? '⭐' : (isRest ? '🏖️' : '☆')}
-                                    </span>
-                                </button>
-                            `;
-                        }).join('')}
-                    </div>
-                `;
-
-                container.appendChild(card);
             });
+        });
+
+        const percent = maxStars > 0 ? Math.min(100, Math.round((checkedStars / maxStars) * 100)) : 0;
+        return { percent, checkedStars, maxStars };
+    }
+
+    function checkAuto100PercentModal() {
+        const stats = getWeeklyProgressStats();
+        if (stats.percent === 100 && stats.maxStars > 0 && !autoModalTriggeredThisWeek) {
+            autoModalTriggeredThisWeek = true;
+            setTimeout(() => {
+                openCelebrationModal();
+            }, 400);
         }
+    }
 
-        function renderCalendar() {
-            const today = new Date();
-            const year = currentViewYear;
-            const month = currentViewMonth;
+    function openCelebrationModal() {
+        document.getElementById('celebrationModal').classList.remove('hidden');
+        audio.playCelebrationSound();
+    }
 
-            document.getElementById('calendarMonthTitle').textContent = `${year}年${month + 1}月のスタンプカード`;
+    function closeCelebrationModal() {
+        document.getElementById('celebrationModal').classList.add('hidden');
+    }
 
-            const firstDay = new Date(year, month, 1).getDay();
-            const lastDate = new Date(year, month + 1, 0).getDate();
+    function openSettingsModal() {
+        document.getElementById('childNameInput').value = appData.childName || '';
+        const conf = localStorage.getItem(FIREBASE_CONFIG_KEY);
+        document.getElementById('firebaseConfigInput').value = conf ? JSON.stringify(JSON.parse(conf), null, 2) : '';
+        document.getElementById('settingsModal').classList.remove('hidden');
+    }
 
-            const grid = document.getElementById('calendarDaysGrid');
-            grid.innerHTML = '';
+    function closeSettingsModal() {
+        document.getElementById('settingsModal').classList.add('hidden');
+    }
 
-            let practiceDays = 0;
-            let perfectCount = 0;
-
-            appData.history.forEach(h => {
-                if (h.isPerfect) perfectCount++;
-            });
-            document.getElementById('perfectCountDisplay').textContent = perfectCount;
-
-            for (let i = 0; i < firstDay; i++) {
-                const emptyCell = document.createElement('div');
-                emptyCell.className = 'h-10 md:h-12';
-                grid.appendChild(emptyCell);
-            }
-
-            const todayYmd = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
-
-            for (let date = 1; date <= lastDate; date++) {
-                const dateCell = document.createElement('div');
-                const mm = String(month + 1).padStart(2, '0');
-                const dd = String(date).padStart(2, '0');
-                const key = `${year}-${mm}-${dd}`;
-
-                const logValue = appData.dailyLog[key];
-                const hasPracticed = (logValue === true || logValue === 'perfect' || logValue === 'good');
-                const isPerfectDay = (logValue === 'perfect');
-                const isGoodDay = (logValue === 'good');
-                const isRestDay = (logValue === 'rest');
-
-                const isToday = (date === today.getDate() && month === today.getMonth() && year === today.getFullYear());
-                const isFuture = (key > todayYmd);
-
-                if (hasPracticed) practiceDays++;
-
-                let cellBgClass = 'bg-white text-gray-500';
-                if (isPerfectDay) {
-                    cellBgClass = 'bg-gradient-to-br from-amber-100 to-yellow-200 border-amber-300 text-amber-950 shadow-xs';
-                } else if (isGoodDay) {
-                    cellBgClass = 'bg-gradient-to-br from-pink-100 to-rose-100 border-pink-300 text-pink-950 shadow-xs';
-                } else if (isRestDay) {
-                    cellBgClass = 'bg-sky-50 text-sky-800 border-sky-200';
-                } else if (hasPracticed) {
-                    cellBgClass = 'bg-amber-50 text-amber-900';
-                }
-
-                dateCell.className = `h-10 md:h-12 rounded-2xl flex flex-col items-center justify-center text-xs font-black relative border transition-all ${
-                    isFuture ? 'opacity-40 bg-gray-50/50 cursor-not-allowed border-gray-100' : 'btn-bounce cursor-pointer'
-                } ${
-                    isToday ? 'border-pink-400 ring-2 ring-pink-300' : 'border-gray-100'
-                } ${cellBgClass}`;
-
-                if (!isFuture) {
-                    dateCell.onclick = () => toggleCalendarStamp(key);
-                }
-
-                let stampIcon = '';
-                if (isPerfectDay) {
-                    stampIcon = '<span class="text-lg leading-none animate-bounce">👑</span>';
-                } else if (isGoodDay) {
-                    stampIcon = '<span class="text-base leading-none">🌸</span>';
-                } else if (logValue === true) {
-                    stampIcon = '<span class="text-base leading-none">💮</span>';
-                } else if (isRestDay) {
-                    stampIcon = '<span class="text-base leading-none">🏖️</span>';
-                }
-
-                dateCell.innerHTML = `
-                    <span class="text-[10px] ${hasPracticed ? 'text-amber-800 font-bold' : (isRestDay ? 'text-sky-700 font-bold' : 'text-gray-400')}">${date}</span>
-                    ${stampIcon}
-                `;
-
-                grid.appendChild(dateCell);
-            }
-
-            document.getElementById('monthlyPracticeDaysCount').textContent = practiceDays;
-        }
-
-        function changeCalendarMonth(delta) {
-            currentViewMonth += delta;
-            if (currentViewMonth < 0) {
-                currentViewMonth = 11;
-                currentViewYear--;
-            } else if (currentViewMonth > 11) {
-                currentViewMonth = 0;
-                currentViewYear++;
-            }
-            renderCalendar();
-        }
-
-        function resetCalendarToCurrentMonth() {
-            const today = new Date();
-            currentViewYear = today.getFullYear();
-            currentViewMonth = today.getMonth();
-            renderCalendar();
-        }
-
-        function toggleCalendarStamp(ymd) {
-            const current = appData.dailyLog[ymd];
-
-            if (!current) {
-                appData.dailyLog[ymd] = true;
-                audio.playStarSound();
-            } else if (current === true) {
-                appData.dailyLog[ymd] = 'perfect';
-                audio.playFanfare();
-            } else if (current === 'perfect') {
-                appData.dailyLog[ymd] = 'good';
-                audio.playStarSound();
-            } else if (current === 'good') {
-                appData.dailyLog[ymd] = 'rest';
-                audio.playStarSound();
-            } else {
-                delete appData.dailyLog[ymd];
-                audio.playUnstarSound();
-            }
-
+    function saveName() {
+        const val = document.getElementById('childNameInput').value.trim();
+        if (val) {
+            appData.childName = val;
             saveData();
             renderHeaderStats();
-            renderCalendar();
+            alert('おなまえを ほぞんしました！');
+        }
+    }
+
+    function exportData() {
+        try {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appData, null, 2));
+            const downloadAnchor = document.createElement('a');
+            const today = new Date().toISOString().slice(0, 10);
+            downloadAnchor.setAttribute("href", dataStr);
+            downloadAnchor.setAttribute("download", `electone_nikki_backup_${today}.json`);
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            downloadAnchor.remove();
+        } catch(e) {
+            alert('バックアップの保存に失敗しました。');
+            console.error(e);
+        }
+    }
+
+    function exportHistoryCSV() {
+        if (!appData.history || appData.history.length === 0) {
+            alert('ダウンロードできる 成長の記録が まだありません。');
+            return;
         }
 
-        function renderHistory() {
-            const container = document.getElementById('historyContainer');
-            container.innerHTML = '';
-
-            document.getElementById('historyCountBadge').textContent = `${appData.history.length}かい ほぞんずみ`;
-
-            if (appData.history.length === 0) {
-                container.innerHTML = `
-                    <div class="card-soft rounded-3xl p-8 text-center border-2 border-dashed border-gray-200 text-gray-400">
-                        <div class="text-3xl mb-1">🌱</div>
-                        <p class="text-sm font-bold">まだ きろくが ありません</p>
-                        <p class="text-xs text-gray-400 mt-1">「ごうかく！」や「1しゅうかんの きろく」を おすと、がんばった きろくが ここに のこります！</p>
-                    </div>
-                `;
-                return;
-            }
+        try {
+            let csvRows = [];
+            csvRows.push(['日付', '種類', '曲名', 'カテゴリ', '目標', '達成日数', '保護者メッセージ'].map(v => `"${v}"`).join(','));
 
             appData.history.forEach(item => {
-                const card = document.createElement('div');
-                const isPassedItem = !!item.isPassed;
-                const isPerfectItem = !!item.isPerfect;
-                const isSevenDaysItem = !!item.isSevenDays;
+                const dateStr = item.date || '';
+                const parentComment = item.parentComment || '';
+                const typeStr = item.isPerfect ? 'パーフェクト達成👑' : (item.isSevenDays ? '7日達成🌸' : (item.isPassed ? '合格💮' : '週記録🎉'));
 
-                card.className = `card-soft rounded-3xl p-5 border-2 relative overflow-hidden space-y-3 ${
-                    isPerfectItem
-                    ? 'border-amber-400 bg-gradient-to-br from-amber-100/80 via-yellow-50/70 to-orange-50/50 shadow-lg'
-                    : (isSevenDaysItem 
-                        ? 'border-pink-300 bg-gradient-to-br from-pink-50/80 via-rose-50/50 to-purple-50/40 shadow-md'
-                        : (isPassedItem 
-                            ? 'border-amber-300/80 bg-gradient-to-br from-amber-50/70 via-white to-orange-50/40 shadow-md' 
-                            : 'border-pink-100'))
-                }`;
+                item.tasks.forEach(t => {
+                    const title = t.title || '';
+                    const cat = (t.category === 'group') ? 'グループ' : '個人';
+                    const goal = t.goal || '';
+                    const checked = t.checkedCount || 0;
 
-                let headerBadge = '';
-                if (isPerfectItem) {
-                    headerBadge = '<span class="bg-gradient-to-r from-amber-500 to-yellow-500 text-white font-black text-[10px] px-2.5 py-0.5 rounded-full shadow-2xs flex items-center gap-0.5"><span>👑</span> パーフェクト達成！</span>';
-                } else if (isSevenDaysItem) {
-                    headerBadge = '<span class="bg-gradient-to-r from-pink-500 to-rose-400 text-white font-black text-[10px] px-2.5 py-0.5 rounded-full shadow-2xs flex items-center gap-0.5"><span>🌸</span> 7日れんぞく達成！</span>';
-                } else if (isPassedItem) {
-                    headerBadge = '<span class="bg-gradient-to-r from-amber-500 to-orange-500 text-white font-black text-[10px] px-2.5 py-0.5 rounded-full shadow-2xs flex items-center gap-0.5"><span>💮</span> ごうかく！</span>';
+                    const row = [dateStr, typeStr, title, cat, goal, `${checked}日`, parentComment];
+                    csvRows.push(row.map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+                });
+            });
+
+            const csvString = '\uFEFF' + csvRows.join('\r\n');
+            const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            
+            const link = document.createElement('a');
+            const today = new Date().toISOString().slice(0, 10);
+            link.setAttribute('href', url);
+            link.setAttribute('download', `成長の記録_${appData.childName || 'がんばりやさん'}_${today}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        } catch(e) {
+            alert('成長の記録のダウンロードに失敗しました。');
+            console.error(e);
+        }
+    }
+
+    function importData(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const importedData = JSON.parse(e.target.result);
+                if (importedData && typeof importedData === 'object' && importedData.tasks) {
+                    if (confirm('現在のデータが上書きされます。バックアップデータを読み込みますか？')) {
+                        appData = Object.assign({}, defaultData, importedData);
+                        saveData();
+                        renderAll();
+                        alert('データを復元しました！');
+                        closeSettingsModal();
+                    }
+                } else {
+                    alert('正しいバックアップファイルではありません。');
                 }
+            } catch(err) {
+                alert('ファイルの読み込みに失敗しました。');
+                console.error(err);
+            }
+            event.target.value = '';
+        };
+        reader.readAsText(file);
+    }
 
-                card.innerHTML = `
-                    <div class="flex items-center justify-between border-b ${isPassedItem || isPerfectItem || isSevenDaysItem ? 'border-amber-200' : 'border-pink-100'} pb-2.5">
-                        <div class="flex items-center gap-1.5 flex-wrap">
-                            <span class="text-xl">${isPerfectItem ? '👑' : (isSevenDaysItem ? '🌸' : (isPassedItem ? '💮' : '📅'))}</span>
-                            <span class="font-black text-xs md:text-sm ${isPassedItem || isPerfectItem ? 'text-amber-950' : 'text-gray-800'}">${escapeHtml(item.date)}</span>
-                            ${headerBadge}
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <span class="bg-gradient-to-r from-amber-400 to-yellow-400 text-white font-black text-xs px-3 py-1 rounded-full shadow-xs">
-                                ⭐ ${item.totalStars} こ
-                            </span>
-                            <button onclick="deleteHistoryItem('${item.id}')" class="text-gray-300 hover:text-red-500 text-xs p-1" title="けす">
-                                ✖
-                            </button>
-                        </div>
-                    </div>
+    function openCompleteModal() {
+        const stats = getWeeklyProgressStats();
+        const iconEl = document.getElementById('completeModalIcon');
+        const titleEl = document.getElementById('completeModalTitle');
+        const subTitleEl = document.getElementById('completeModalSubtitle');
 
-                    <div class="space-y-1.5">
-                        ${item.tasks.map(t => {
-                            const isGrp = (t.category === 'group');
-                            return `
-                                <div class="bg-gray-50/80 p-2.5 rounded-2xl flex justify-between items-center text-xs">
-                                    <div class="space-y-0.5">
-                                        <div class="flex items-center gap-1.5">
-                                            <span class="text-[10px] font-black px-2 py-0.2 rounded-md ${isGrp ? 'bg-indigo-100 text-indigo-700' : 'bg-emerald-100 text-emerald-800'}">
-                                                ${isGrp ? 'グループ' : 'こじん'}
-                                            </span>
-                                            <span class="font-black text-purple-900 flex items-center gap-1">
-                                                ${isPassedItem ? '<span class="text-amber-600">🎵</span>' : ''} ${escapeHtml(t.title)}
-                                            </span>
-                                        </div>
-                                        <div class="text-gray-500 text-[11px]">もくひょう: ${escapeHtml(t.goal)}</div>
-                                    </div>
-                                    <span class="font-black text-amber-700 bg-amber-100/80 px-2.5 py-1 rounded-lg shrink-0">
-                                        ${t.checkedCount} / 7にち
-                                    </span>
-                                </div>
-                            `;
-                        }).join('')}
-                    </div>
+        if (stats.percent === 100 && stats.maxStars > 0) {
+            iconEl.textContent = '👑';
+            titleEl.textContent = '100% パーフェクト たっせい！';
+            titleEl.className = 'text-lg font-black text-amber-600';
+            subTitleEl.textContent = 'ぜんぶの ほしを あつめたよ！カレンダーに【スペシャルスタンプ👑】が おされます！';
+        } else {
+            iconEl.textContent = '🌟';
+            titleEl.textContent = 'こんしゅうの れんしゅう きろく！';
+            titleEl.className = 'text-lg font-black text-amber-600';
+            subTitleEl.textContent = 'こんしゅうも とっても よくがんばりました！おうちのひとからの メッセージを そえて きろくしよう！';
+        }
 
-                    ${item.parentComment ? `
-                        <div class="bg-gradient-to-r ${isPassedItem || isPerfectItem ? 'from-amber-100/80 to-orange-100/60 border-amber-200' : 'from-purple-50 to-pink-50 border-purple-200'} border rounded-2xl p-3 text-xs relative mt-2">
-                            <div class="font-black ${isPassedItem || isPerfectItem ? 'text-amber-900' : 'text-purple-800'} flex items-center gap-1 mb-1">
-                                <span>💌</span> ${isPassedItem ? 'お祝いメッセージ:' : 'おうちのひとからの メッセージ:'}
-                            </div>
-                            <p class="text-gray-700 italic font-medium">“${escapeHtml(item.parentComment)}”</p>
-                        </div>
-                    ` : ''}
-                `;
+        const todayStr = new Date().toISOString().slice(0, 10);
+        document.getElementById('completeDateInput').value = todayStr;
 
-                container.appendChild(card);
+        document.getElementById('completeParentCommentInput').value = '';
+        document.getElementById('completeModal').classList.remove('hidden');
+    }
+
+    function closeCompleteModal() {
+        document.getElementById('completeModal').classList.add('hidden');
+    }
+
+    function setCompleteQuickComment(text) {
+        document.getElementById('completeParentCommentInput').value = text;
+    }
+
+    function confirmComplete() {
+        const stats = getWeeklyProgressStats();
+        const isPerfect = (stats.percent === 100 && stats.maxStars > 0);
+
+        let isSevenDays = false;
+        if (appData.tasks.length > 0) {
+            isSevenDays = DAYS.every(d => {
+                return appData.tasks.some(t => t.days[d.key] === true);
             });
         }
 
-        function deleteHistoryItem(id) {
-            appData.history = appData.history.filter(h => h.id !== id);
-            saveData();
-            renderHistory();
-            renderHeaderStats();
-        }
-
-        function renderAll() {
-            const todayInfo = getTodayInfo();
-            document.getElementById('todayDateDisplay').textContent = todayInfo.formattedDate;
-
-            renderHeaderStats();
-            renderProgressBar();
-            renderTasks();
-            renderCalendar();
-            renderHistory();
-        }
-
-        function escapeHtml(str) {
-            if (!str) return '';
-            return str
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;")
-                .replace(/'/g, "&#039;");
-        }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            loadData();
+        let totalStarsThisWeek = 0;
+        const taskSummaries = appData.tasks.map(t => {
+            let checkedCount = 0;
+            DAYS.forEach(d => { if (t.days[d.key] === true) checkedCount++; });
+            totalStarsThisWeek += checkedCount;
+            return {
+                title: t.title || '無題の曲',
+                goal: t.goal || '（目標未設定）',
+                category: t.category || 'personal',
+                checkedCount: checkedCount
+            };
         });
-    </script>
-</body>
-</html>
+
+        const comment = document.getElementById('completeParentCommentInput').value.trim();
+
+        const inputDateVal = document.getElementById('completeDateInput').value;
+        let targetDate = new Date();
+        if (inputDateVal) {
+            const parts = inputDateVal.split('-');
+            if (parts.length === 3) {
+                targetDate = new Date(parts[0], parts[1] - 1, parts[2]);
+            }
+        }
+
+        const yyyy = targetDate.getFullYear();
+        const mm = String(targetDate.getMonth() + 1).padStart(2, '0');
+        const dd = String(targetDate.getDate()).padStart(2, '0');
+        const ymd = `${yyyy}-${mm}-${dd}`;
+
+        const formattedDateStr = targetDate.toLocaleDateString('ja-JP', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+            weekday: 'short'
+        });
+
+        if (isPerfect) {
+            appData.dailyLog[ymd] = 'perfect';
+        } else if (isSevenDays) {
+            appData.dailyLog[ymd] = 'good';
+        } else if (!appData.dailyLog[ymd]) {
+            appData.dailyLog[ymd] = true;
+        }
+
+        const historyItem = {
+            id: 'hist_' + Date.now(),
+            date: formattedDateStr,
+            parentComment: comment || (isPerfect ? 'パーフェクト達成！ほんとうに すごいね！👑' : (isSevenDays ? '7日れんぞく れんしゅう たっせい！🌸 すごい！' : 'こんしゅうも よくがんばりました！✨')),
+            tasks: taskSummaries,
+            totalStars: totalStarsThisWeek,
+            isPerfect: isPerfect,
+            isSevenDays: isSevenDays
+        };
+
+        appData.history.unshift(historyItem);
+
+        appData.tasks.forEach(t => {
+            DAYS.forEach(d => t.days[d.key] = false);
+        });
+
+        appData.lastActiveWeekStart = getMondayOfWeek();
+        autoModalTriggeredThisWeek = false;
+
+        saveData();
+        closeCompleteModal();
+        renderAll();
+
+        audio.playFanfare();
+        if (typeof confetti === 'function') {
+            confetti({
+                particleCount: isPerfect ? 180 : (isSevenDays ? 140 : 100),
+                spread: isPerfect ? 100 : 70,
+                origin: { y: 0.5 }
+            });
+        }
+    }
+
+    function openPassModal(taskId) {
+        const task = appData.tasks.find(t => t.id === taskId);
+        if (!task) return;
+
+        selectedPassTaskId = taskId;
+        let starsCount = 0;
+        DAYS.forEach(d => { if (task.days[d.key] === true) starsCount++; });
+
+        document.getElementById('passTaskTitle').textContent = task.title || '無題の曲';
+        document.getElementById('passTaskGoal').textContent = task.goal || '（目標未設定）';
+        document.getElementById('passTaskStars').textContent = starsCount;
+        document.getElementById('passParentCommentInput').value = '';
+
+        document.getElementById('passModal').classList.remove('hidden');
+    }
+
+    function closePassModal() {
+        selectedPassTaskId = null;
+        document.getElementById('passModal').classList.add('hidden');
+    }
+
+    function setPassQuickComment(text) {
+        document.getElementById('passParentCommentInput').value = text;
+    }
+
+    function confirmPassTask() {
+        if (!selectedPassTaskId) return;
+
+        const task = appData.tasks.find(t => t.id === selectedPassTaskId);
+        if (!task) return;
+
+        let starsCount = 0;
+        DAYS.forEach(d => { if (task.days[d.key] === true) starsCount++; });
+
+        const comment = document.getElementById('passParentCommentInput').value.trim();
+
+        const todayStr = new Date().toLocaleDateString('ja-JP', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+            weekday: 'short'
+        });
+
+        const record = {
+            id: 'hist_pass_' + Date.now(),
+            date: todayStr,
+            isPassed: true,
+            parentComment: comment || 'ごうかく おめでとう！よく がんばったね！💮',
+            tasks: [{
+                title: task.title || '無題の曲',
+                goal: task.goal || '（目標未設定）',
+                category: task.category || 'personal',
+                checkedCount: starsCount
+            }],
+            totalStars: starsCount
+        };
+
+        appData.history.unshift(record);
+
+        task.isPassed = true;
+
+        saveData();
+        closePassModal();
+        renderAll();
+
+        audio.playFanfare();
+        if (typeof confetti === 'function') {
+            confetti({ particleCount: 120, spread: 80, origin: { y: 0.5 } });
+        }
+    }
+
+    function renderHeaderStats() {
+        document.getElementById('childNameDisplay').textContent = appData.childName || 'がんばりやさん';
+
+        let activeStars = 0;
+        appData.tasks.forEach(t => {
+            DAYS.forEach(d => { if (t.days[d.key] === true) activeStars++; });
+        });
+
+        let historyStars = 0;
+        appData.history.forEach(h => {
+            historyStars += (h.totalStars || 0);
+        });
+
+        const totalStars = activeStars + historyStars;
+        document.getElementById('totalStarsCount').textContent = totalStars;
+
+        let perfectCount = 0;
+        appData.history.forEach(h => {
+            if (h.isPerfect) perfectCount++;
+        });
+        document.getElementById('perfectCountHeaderDisplay').textContent = `${perfectCount}かい`;
+
+        let streak = 0;
+        const today = new Date();
+        for (let i = 0; i < 365; i++) {
+            const d = new Date();
+            d.setDate(today.getDate() - i);
+            const yyyy = d.getFullYear();
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            const dd = String(d.getDate()).padStart(2, '0');
+            const key = `${yyyy}-${mm}-${dd}`;
+
+            const logValue = appData.dailyLog[key];
+            if (logValue === true || logValue === 'perfect' || logValue === 'good') {
+                streak++;
+            } else if (logValue === 'rest') {
+                continue;
+            } else {
+                if (i === 0) continue;
+                break;
+            }
+        }
+        document.getElementById('streakCountDisplay').textContent = `${streak}にち`;
+    }
+
+    function renderProgressBar() {
+        const stats = getWeeklyProgressStats();
+        document.getElementById('weeklyProgressText').textContent = `${stats.percent}% (${stats.checkedStars}/${stats.maxStars})`;
+        document.getElementById('weeklyProgressBar').style.width = `${stats.percent}%`;
+    }
+
+    function renderTasks() {
+        const container = document.getElementById('tasksContainer');
+        container.innerHTML = '';
+        const todayInfo = getTodayInfo();
+
+        if (appData.tasks.length === 0) {
+            container.innerHTML = `
+                <div class="card-soft rounded-3xl p-8 text-center border-2 border-dashed border-purple-200">
+                    <div class="text-4xl mb-2">🎹</div>
+                    <p class="font-bold text-gray-600 mb-2">こんしゅうの きょくが とうろくされていません</p>
+                    <p class="text-xs text-gray-400 mb-4">うえの「きょくを ふやす」ボタンから れんしゅうする きょくを ついかしてね！</p>
+                    <button onclick="addNewTask()" class="bg-purple-500 text-white text-xs font-bold px-4 py-2.5 rounded-2xl shadow-xs">＋ きょくを ついかする</button>
+                </div>
+            `;
+            return;
+        }
+
+        appData.tasks.forEach((task, index) => {
+            const card = document.createElement('div');
+            card.className = 'card-soft rounded-3xl p-4 md:p-5 border-2 border-white space-y-4 transition-all duration-200';
+
+            let taskStars = 0;
+            DAYS.forEach(d => { if (task.days[d.key] === true) taskStars++; });
+
+            const isGroup = (task.category === 'group');
+
+            card.innerHTML = `
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-purple-100 pb-3">
+                    <div class="flex-1 space-y-1.5">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <span class="bg-purple-100 text-purple-700 text-xs font-black px-2.5 py-1 rounded-lg shrink-0">きょく ${index + 1}</span>
+                            
+                            <button onclick="toggleTaskCategory('${task.id}')" 
+                                class="btn-bounce text-xs font-black px-2.5 py-1 rounded-xl shadow-2xs border transition-all flex items-center gap-1 shrink-0 ${
+                                    isGroup 
+                                    ? 'bg-indigo-100 text-indigo-700 border-indigo-200 hover:bg-indigo-200' 
+                                    : 'bg-emerald-100 text-emerald-800 border-emerald-200 hover:bg-emerald-200'
+                                }">
+                                <span>${isGroup ? '👥 グループ' : '👤 こじん'}</span>
+                            </button>
+
+                            <input type="text" value="${escapeHtml(task.title)}" onchange="updateTaskTitle('${task.id}', this.value)" 
+                                placeholder="きょくめい（例：ミッキーマウス・マーチ）" 
+                                class="flex-1 font-black text-base md:text-lg text-purple-950 bg-transparent border-b-2 border-transparent hover:border-purple-200 focus:border-purple-500 focus:bg-white focus:outline-none rounded px-1 transition-all min-w-[150px]">
+                            
+                            ${task.isPassed ? '<span class="bg-amber-100 text-amber-900 border border-amber-300 font-black text-xs px-2.5 py-0.5 rounded-full flex items-center gap-0.5 shadow-2xs">💮 ごうかくずみ</span>' : ''}
+                        </div>
+                        <div class="flex items-start gap-1 text-xs text-gray-600 pl-1">
+                            <span class="text-amber-500 font-black mt-0.5 shrink-0">🎯 もくひょう:</span>
+                            <input type="text" value="${escapeHtml(task.goal)}" onchange="updateTaskGoal('${task.id}', this.value)" 
+                                placeholder="もくひょう（例：りょうてで 4しょうせつめまで）" 
+                                class="w-full text-gray-700 font-medium bg-transparent border-b border-transparent hover:border-gray-300 focus:border-purple-400 focus:bg-white focus:outline-none rounded px-1 transition-all">
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between md:justify-end gap-2 shrink-0">
+                        <button onclick="openPassModal('${task.id}')" class="btn-bounce bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400 hover:from-amber-500 hover:to-orange-500 text-amber-950 font-black text-xs px-3 py-1.5 rounded-xl shadow-xs border border-amber-300/80 flex items-center gap-1">
+                            <span>💮</span> ごうかく！
+                        </button>
+                        <span class="text-xs font-black bg-amber-50 text-amber-700 border border-amber-200 px-2.5 py-1 rounded-full">
+                            ⭐ ${taskStars} / 7
+                        </span>
+                        <button onclick="deleteTask('${task.id}')" class="text-gray-300 hover:text-red-500 p-1 rounded-xl hover:bg-red-50 transition-colors text-sm" title="けす">
+                            🗑️
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-7 gap-1 md:gap-2.5">
+                    ${DAYS.map(day => {
+                        const dayVal = task.days[day.key];
+                        const isStar = (dayVal === true);
+                        const isRest = (dayVal === 'rest');
+                        const isToday = (day.key === todayInfo.dayKey);
+
+                        let btnBgClass = 'bg-gray-50/90 border-gray-200 text-gray-400 hover:bg-gray-100';
+                        if (isStar) {
+                            btnBgClass = 'bg-gradient-to-b from-amber-100 to-yellow-200 border-amber-300 text-amber-900 shadow-xs';
+                        } else if (isRest) {
+                            btnBgClass = 'bg-sky-100/90 border-sky-300 text-sky-800 shadow-xs';
+                        }
+
+                        return `
+                            <button onclick="toggleDay('${task.id}', '${day.key}', this)" 
+                                class="btn-bounce relative flex flex-col items-center justify-center p-1.5 md:p-2 rounded-2xl border-2 transition-all duration-200 ${btnBgClass} ${isToday ? 'today-glow ring-2 ring-pink-400 border-pink-400' : ''}">
+                                
+                                ${isToday ? '<span class="absolute -top-2.5 bg-pink-500 text-white text-[9px] font-black px-1.5 py-0.2 rounded-full shadow-xs">きょう</span>' : ''}
+
+                                <span class="text-[11px] font-black mb-1 ${isStar ? 'text-amber-900' : (isRest ? 'text-sky-900' : (isToday ? 'text-pink-600' : 'text-gray-400'))}">${day.label}</span>
+                                <span class="text-2xl md:text-3xl leading-none ${isStar ? 'star-pop' : ''}">
+                                    ${isStar ? '⭐' : (isRest ? '🏖️' : '☆')}
+                                </span>
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+
+            container.appendChild(card);
+        });
+    }
+
+    function renderCalendar() {
+        const today = new Date();
+        const year = currentViewYear;
+        const month = currentViewMonth;
+
+        document.getElementById('calendarMonthTitle').textContent = `${year}年${month + 1}月のスタンプカード`;
+
+        const firstDay = new Date(year, month, 1).getDay();
+        const lastDate = new Date(year, month + 1, 0).getDate();
+
+        const grid = document.getElementById('calendarDaysGrid');
+        grid.innerHTML = '';
+
+        let practiceDays = 0;
+        let perfectCount = 0;
+
+        appData.history.forEach(h => {
+            if (h.isPerfect) perfectCount++;
+        });
+        document.getElementById('perfectCountDisplay').textContent = perfectCount;
+
+        for (let i = 0; i < firstDay; i++) {
+            const emptyCell = document.createElement('div');
+            emptyCell.className = 'h-10 md:h-12';
+            grid.appendChild(emptyCell);
+        }
+
+        const todayYmd = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+
+        for (let date = 1; date <= lastDate; date++) {
+            const dateCell = document.createElement('div');
+            const mm = String(month + 1).padStart(2, '0');
+            const dd = String(date).padStart(2, '0');
+            const key = `${year}-${mm}-${dd}`;
+
+            const logValue = appData.dailyLog[key];
+            const hasPracticed = (logValue === true || logValue === 'perfect' || logValue === 'good');
+            const isPerfectDay = (logValue === 'perfect');
+            const isGoodDay = (logValue === 'good');
+            const isRestDay = (logValue === 'rest');
+
+            const isToday = (date === today.getDate() && month === today.getMonth() && year === today.getFullYear());
+            const isFuture = (key > todayYmd);
+
+            if (hasPracticed) practiceDays++;
+
+            let cellBgClass = 'bg-white text-gray-500';
+            if (isPerfectDay) {
+                cellBgClass = 'bg-gradient-to-br from-amber-100 to-yellow-200 border-amber-300 text-amber-950 shadow-xs';
+            } else if (isGoodDay) {
+                cellBgClass = 'bg-gradient-to-br from-pink-100 to-rose-100 border-pink-300 text-pink-950 shadow-xs';
+            } else if (isRestDay) {
+                cellBgClass = 'bg-sky-50 text-sky-800 border-sky-200';
+            } else if (hasPracticed) {
+                cellBgClass = 'bg-amber-50 text-amber-900';
+            }
+
+            dateCell.className = `h-10 md:h-12 rounded-2xl flex flex-col items-center justify-center text-xs font-black relative border transition-all ${
+                isFuture ? 'opacity-40 bg-gray-50/50 cursor-not-allowed border-gray-100' : 'btn-bounce cursor-pointer'
+            } ${
+                isToday ? 'border-pink-400 ring-2 ring-pink-300' : 'border-gray-100'
+            } ${cellBgClass}`;
+
+            if (!isFuture) {
+                dateCell.onclick = () => toggleCalendarStamp(key);
+            }
+
+            let stampIcon = '';
+            if (isPerfectDay) {
+                stampIcon = '<span class="text-lg leading-none animate-bounce">👑</span>';
+            } else if (isGoodDay) {
+                stampIcon = '<span class="text-base leading-none">🌸</span>';
+            } else if (logValue === true) {
+                stampIcon = '<span class="text-base leading-none">💮</span>';
+            } else if (isRestDay) {
+                stampIcon = '<span class="text-base leading-none">🏖️</span>';
+            }
+
+            dateCell.innerHTML = `
+                <span class="text-[10px] ${hasPracticed ? 'text-amber-800 font-bold' : (isRestDay ? 'text-sky-700 font-bold' : 'text-gray-400')}">${date}</span>
+                ${stampIcon}
+            `;
+
+            grid.appendChild(dateCell);
+        }
+
+        document.getElementById('monthlyPracticeDaysCount').textContent = practiceDays;
+    }
+
+    function changeCalendarMonth(delta) {
+        currentViewMonth += delta;
+        if (currentViewMonth < 0) {
+            currentViewMonth = 11;
+            currentViewYear--;
+        } else if (currentViewMonth > 11) {
+            currentViewMonth = 0;
+            currentViewYear++;
+        }
+        renderCalendar();
+    }
+
+    function resetCalendarToCurrentMonth() {
+        const today = new Date();
+        currentViewYear = today.getFullYear();
+        currentViewMonth = today.getMonth();
+        renderCalendar();
+    }
+
+    function toggleCalendarStamp(ymd) {
+        const current = appData.dailyLog[ymd];
+
+        if (!current) {
+            appData.dailyLog[ymd] = true;
+            audio.playStarSound();
+        } else if (current === true) {
+            appData.dailyLog[ymd] = 'perfect';
+            audio.playFanfare();
+        } else if (current === 'perfect') {
+            appData.dailyLog[ymd] = 'good';
+            audio.playStarSound();
+        } else if (current === 'good') {
+            appData.dailyLog[ymd] = 'rest';
+            audio.playStarSound();
+        } else {
+            delete appData.dailyLog[ymd];
+            audio.playUnstarSound();
+        }
+
+        saveData();
+        renderHeaderStats();
+        renderCalendar();
+    }
+
+    function renderHistory() {
+        const container = document.getElementById('historyContainer');
+        container.innerHTML = '';
+
+        document.getElementById('historyCountBadge').textContent = `${appData.history.length}かい ほぞんずみ`;
+
+        if (appData.history.length === 0) {
+            container.innerHTML = `
+                <div class="card-soft rounded-3xl p-8 text-center border-2 border-dashed border-gray-200 text-gray-400">
+                    <div class="text-3xl mb-1">🌱</div>
+                    <p class="text-sm font-bold">まだ きろくが ありません</p>
+                    <p class="text-xs text-gray-400 mt-1">「ごうかく！」や「1しゅうかんの きろく」を おすと、がんばった きろくが ここに のこります！</p>
+                </div>
+            `;
+            return;
+        }
+
+        appData.history.forEach(item => {
+            const card = document.createElement('div');
+            const isPassedItem = !!item.isPassed;
+            const isPerfectItem = !!item.isPerfect;
+            const isSevenDaysItem = !!item.isSevenDays;
+
+            card.className = `card-soft rounded-3xl p-5 border-2 relative overflow-hidden space-y-3 ${
+                isPerfectItem
+                ? 'border-amber-400 bg-gradient-to-br from-amber-100/80 via-yellow-50/70 to-orange-50/50 shadow-lg'
+                : (isSevenDaysItem 
+                    ? 'border-pink-300 bg-gradient-to-br from-pink-50/80 via-rose-50/50 to-purple-50/40 shadow-md'
+                    : (isPassedItem 
+                        ? 'border-amber-300/80 bg-gradient-to-br from-amber-50/70 via-white to-orange-50/40 shadow-md' 
+                        : 'border-pink-100'))
+            }`;
+
+            let headerBadge = '';
+            if (isPerfectItem) {
+                headerBadge = '<span class="bg-gradient-to-r from-amber-500 to-yellow-500 text-white font-black text-[10px] px-2.5 py-0.5 rounded-full shadow-2xs flex items-center gap-0.5"><span>👑</span> パーフェクト達成！</span>';
+            } else if (isSevenDaysItem) {
+                headerBadge = '<span class="bg-gradient-to-r from-pink-500 to-rose-400 text-white font-black text-[10px] px-2.5 py-0.5 rounded-full shadow-2xs flex items-center gap-0.5"><span>🌸</span> 7日れんぞく達成！</span>';
+            } else if (isPassedItem) {
+                headerBadge = '<span class="bg-gradient-to-r from-amber-500 to-orange-500 text-white font-black text-[10px] px-2.5 py-0.5 rounded-full shadow-2xs flex items-center gap-0.5"><span>💮</span> ごうかく！</span>';
+            }
+
+            card.innerHTML = `
+                <div class="flex items-center justify-between border-b ${isPassedItem || isPerfectItem || isSevenDaysItem ? 'border-amber-200' : 'border-pink-100'} pb-2.5">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <span class="text-xl">${isPerfectItem ? '👑' : (isSevenDaysItem ? '🌸' : (isPassedItem ? '💮' : '📅'))}</span>
+                        <span class="font-black text-xs md:text-sm ${isPassedItem || isPerfectItem ? 'text-amber-950' : 'text-gray-800'}">${escapeHtml(item.date)}</span>
+                        ${headerBadge}
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="bg-gradient-to-r from-amber-400 to-yellow-400 text-white font-black text-xs px-3 py-1 rounded-full shadow-xs">
+                            ⭐ ${item.totalStars} こ
+                        </span>
+                        <button onclick="deleteHistoryItem('${item.id}')" class="text-gray-300 hover:text-red-500 text-xs p-1" title="けす">
+                            ✖
+                        </button>
+                    </div>
+                </div>
+
+                <div class="space-y-1.5">
+                    ${item.tasks.map(t => {
+                        const isGrp = (t.category === 'group');
+                        return `
+                            <div class="bg-gray-50/80 p-2.5 rounded-2xl flex justify-between items-center text-xs">
+                                <div class="space-y-0.5">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="text-[10px] font-black px-2 py-0.2 rounded-md ${isGrp ? 'bg-indigo-100 text-indigo-700' : 'bg-emerald-100 text-emerald-800'}">
+                                            ${isGrp ? 'グループ' : 'こじん'}
+                                        </span>
+                                        <span class="font-black text-purple-900 flex items-center gap-1">
+                                            ${isPassedItem ? '<span class="text-amber-600">🎵</span>' : ''} ${escapeHtml(t.title)}
+                                        </span>
+                                    </div>
+                                    <div class="text-gray-500 text-[11px]">もくひょう: ${escapeHtml(t.goal)}</div>
+                                </div>
+                                <span class="font-black text-amber-700 bg-amber-100/80 px-2.5 py-1 rounded-lg shrink-0">
+                                    ${t.checkedCount} / 7にち
+                                </span>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+
+                ${item.parentComment ? `
+                    <div class="bg-gradient-to-r ${isPassedItem || isPerfectItem ? 'from-amber-100/80 to-orange-100/60 border-amber-200' : 'from-purple-50 to-pink-50 border-purple-200'} border rounded-2xl p-3 text-xs relative mt-2">
+                        <div class="font-black ${isPassedItem || isPerfectItem ? 'text-amber-900' : 'text-purple-800'} flex items-center gap-1 mb-1">
+                            <span>💌</span> ${isPassedItem ? 'お祝いメッセージ:' : 'おうちのひとからの メッセージ:'}
+                        </div>
+                        <p class="text-gray-700 italic font-medium">“${escapeHtml(item.parentComment)}”</p>
+                    </div>
+                ` : ''}
+            `;
+
+            container.appendChild(card);
+        });
+    }
+
+    function deleteHistoryItem(id) {
+        appData.history = appData.history.filter(h => h.id !== id);
+        saveData();
+        renderHistory();
+        renderHeaderStats();
+    }
+
+    function renderAll() {
+        const todayInfo = getTodayInfo();
+        document.getElementById('todayDateDisplay').textContent = todayInfo.formattedDate;
+
+        renderHeaderStats();
+        renderProgressBar();
+        renderTasks();
+        renderCalendar();
+        renderHistory();
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        loadData();
+    });
+</script>
