@@ -760,7 +760,7 @@
                 updateCloudUIStatus(true, '認証中...');
 
                 // データベースの読み書き前に匿名認証を完了させる
-                firebase.auth().signInAnonymously()
+                firebase.auth().signInWithEmailAndPassword("marin@electone.local", "marin1234")
                     .then(() => {
                         firebaseDB = firebase.database();
                         updateCloudUIStatus(true, '接続中...');
